@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "API REST de controle de compras (Express + JWT + banco em memória), organizada em camadas.",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeanduclos-coder/compras-api.git"
+  },
   "main": "src/server/server.js",
   "scripts": {
     "start": "node src/server/server.js",
@@ -18,7 +22,7 @@
     "compras",
     "swagger"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",

@@ -6,7 +6,7 @@ API REST para controle de compras, feita com **Node.js + Express**, autenticaç�
 > **[Swagger UI → http://localhost:3000/docs](http://localhost:3000/docs)** · [Health check](http://localhost:3000/health) · [Contrato OpenAPI (JSON)](http://localhost:3000/docs.json)
 > Abrir só o endereço base, [http://localhost:3000](http://localhost:3000), também redireciona para o Swagger.
 
-**Sumário:** [Descrição](#descrição) · [Como instalar e executar](#como-instalar-e-executar) · [Endpoints](#endpoints) · [Dados de teste](#dados-de-teste) · [URLs importantes](#urls-importantes) · [Notas finais](#notas-finais)
+**Sumário:** [Descrição](#descrição) · [Como instalar e executar](#como-instalar-e-executar) · [Endpoints](#endpoints) · [Dados de teste](#dados-de-teste) · [URLs importantes](#urls-importantes) · [Notas finais](#notas-finais) · [Licença](#licença)
 
 ---
 
@@ -102,7 +102,9 @@ tail -n 20 logs/error.log
 **Pré-requisito:** Node.js **22.13 ou superior** (a API usa o `node:sqlite` embutido; não é preciso instalar banco de dados).
 
 ```bash
-npm install     # instala as dependências (já estão instaladas em node_modules, neste projeto)
+git clone https://github.com/jeanduclos-coder/compras-api.git
+cd compras-api
+npm install     # instala as dependências
 npm start       # sobe a API em http://localhost:3000 (Swagger em http://localhost:3000/docs)
 npm run dev     # modo desenvolvimento: reinicia sozinho ao alterar src/ ou docs/
 ```
@@ -333,7 +335,12 @@ Com a API no ar na porta padrão:
 - **Segurança já incluída:** senhas com scrypt, JWT com algoritmo fixo (HS256) e verificação de expiração, resposta idêntica para e-mail inexistente e senha errada, cabeçalhos de segurança, validação de toda entrada, limite de 100 KB por corpo, escuta apenas em `127.0.0.1` por padrão e logs sem dados sensíveis. **Não incluídos (fora do escopo):** limite de tentativas (rate limit), CORS, HTTPS, refresh token, perfis/permissões e cadastro de produtos pela API (o catálogo é somente leitura).
 - **Dinheiro** trafega em centavos (inteiros) internamente para evitar erros de ponto flutuante, e é exposto em reais.
 - **Concorrência.** A compra roda em uma transação síncrona única: a validação de estoque e a baixa não podem ser intercaladas por outra requisição (nem dois cadastros simultâneos com o mesmo e-mail passam).
-- **Testes automatizados:** não foram criados, como combinado. Para escrever os seus, `createApp()` (em `src/server/app.js`) monta o Express sem abrir porta; chame `database.init()` (de `src/repositories/database.js`) antes e, se quiser dados, `seedDatabase()` (de `src/server/seed.js`). Para testes rápidos e silenciosos use `LOG_LEVEL=silent`, `LOG_TO_FILES=false` e `PASSWORD_HASH_COST=10`; `start()` aceita `PORT=0` (porta livre aleatória).
-- **Swagger UI via CDN.** A página `/docs` carrega o Swagger UI do jsDelivr (com verificação de integridade SRI), pois o pacote `swagger-ui-express` não estava disponível para instalação offline. Sem acesso a esse CDN a página mostra um aviso, mas `/docs.json` continua funcionando; use `SWAGGER_UI_ASSETS_URL` para apontar outra origem.
-- **`npm install` com erro `407 Proxy Authentication Required`:** indica que o proxy configurado no npm (`~/.npmrc`) está recusando as credenciais; corrija-as. Enquanto isso, `npm install --offline` instala a partir do cache local do npm.
+- **Testes automatizados:** não foram incluídos nesta versão. Para escrever os seus, `createApp()` (em `src/server/app.js`) monta o Express sem abrir porta; chame `database.init()` (de `src/repositories/database.js`) antes e, se quiser dados, `seedDatabase()` (de `src/server/seed.js`). Para testes rápidos e silenciosos use `LOG_LEVEL=silent`, `LOG_TO_FILES=false` e `PASSWORD_HASH_COST=10`; `start()` aceita `PORT=0` (porta livre aleatória).
+- **Swagger UI via CDN.** A página `/docs` carrega o Swagger UI do jsDelivr (com verificação de integridade SRI), o que evita adicionar mais uma dependência ao projeto. Sem acesso a esse CDN a página mostra um aviso, mas `/docs.json` continua funcionando; use `SWAGGER_UI_ASSETS_URL` para apontar outra origem.
 - **Erro no `docs/swagger.yaml`:** o arquivo é lido ao iniciar. Se tiver um erro de sintaxe, a API não sobe e o motivo (com linha e coluna) aparece no console e em `logs/server.log` e `logs/error.log`.
+
+---
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
