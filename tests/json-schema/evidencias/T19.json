@@ -1,0 +1,174 @@
+{
+  "id": "T19",
+  "method": "GET",
+  "swaggerPath": "/purchases",
+  "operation": "GET /purchases",
+  "expectedStatus": 200,
+  "scenario": "Lista das compras da Ana (compras 1 e 3 da base, mais a criada no T14).",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": [
+        "id",
+        "userId",
+        "items",
+        "total",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "userId": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "productId",
+              "productName",
+              "unitPrice",
+              "quantity",
+              "subtotal"
+            ],
+            "properties": {
+              "productId": {
+                "type": "integer"
+              },
+              "productName": {
+                "type": "string"
+              },
+              "unitPrice": {
+                "type": "number",
+                "format": "double"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "subtotal": {
+                "type": "number",
+                "format": "double"
+              }
+            }
+          }
+        },
+        "total": {
+          "type": "number",
+          "format": "double"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./purchases.get.responses.200",
+    "what": "array de #/components/schemas/Purchase"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 10,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/purchases",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    }
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "48cc4820-c513-4ec7-b13d-15831296af5c",
+    "bodyText": "[{\"id\":4,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":78.7,\"createdAt\":\"2026-12-03T00:54:37.335Z\"},{\"id\":3,\"userId\":1,\"items\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"unitPrice\":39.9,\"quantity\":1,\"subtotal\":39.9},{\"productId\":9,\"productName\":\"Papel Higiênico 12 rolos\",\"unitPrice\":21.9,\"quantity\":2,\"subtotal\":43.8}],\"total\":83.7,\"createdAt\":\"2026-12-02T23:16:38.202Z\"},{\"id\":1,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":2,\"productName\":\"Feijão Carioca 1kg\",\"unitPrice\":8.49,\"quantity\":3,\"subtotal\":25.47},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":104.17,\"createdAt\":\"2026-12-02T23:16:38.176Z\"}]",
+    "bodyJson": [
+      {
+        "id": 4,
+        "userId": 1,
+        "items": [
+          {
+            "productId": 1,
+            "productName": "Arroz Branco Tipo 1 5kg",
+            "unitPrice": 29.9,
+            "quantity": 2,
+            "subtotal": 59.8
+          },
+          {
+            "productId": 3,
+            "productName": "Café Torrado e Moído 500g",
+            "unitPrice": 18.9,
+            "quantity": 1,
+            "subtotal": 18.9
+          }
+        ],
+        "total": 78.7,
+        "createdAt": "2026-12-03T00:54:37.335Z"
+      },
+      {
+        "id": 3,
+        "userId": 1,
+        "items": [
+          {
+            "productId": 10,
+            "productName": "Azeite Extra Virgem 500ml",
+            "unitPrice": 39.9,
+            "quantity": 1,
+            "subtotal": 39.9
+          },
+          {
+            "productId": 9,
+            "productName": "Papel Higiênico 12 rolos",
+            "unitPrice": 21.9,
+            "quantity": 2,
+            "subtotal": 43.8
+          }
+        ],
+        "total": 83.7,
+        "createdAt": "2026-12-02T23:16:38.202Z"
+      },
+      {
+        "id": 1,
+        "userId": 1,
+        "items": [
+          {
+            "productId": 1,
+            "productName": "Arroz Branco Tipo 1 5kg",
+            "unitPrice": 29.9,
+            "quantity": 2,
+            "subtotal": 59.8
+          },
+          {
+            "productId": 2,
+            "productName": "Feijão Carioca 1kg",
+            "unitPrice": 8.49,
+            "quantity": 3,
+            "subtotal": 25.47
+          },
+          {
+            "productId": 3,
+            "productName": "Café Torrado e Moído 500g",
+            "unitPrice": 18.9,
+            "quantity": 1,
+            "subtotal": 18.9
+          }
+        ],
+        "total": 104.17,
+        "createdAt": "2026-12-02T23:16:38.176Z"
+      }
+    ]
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

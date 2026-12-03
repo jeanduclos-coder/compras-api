@@ -1,0 +1,1336 @@
+{
+  "id": "T25",
+  "method": "GET",
+  "swaggerPath": "/docs.json",
+  "operation": "GET /docs.json",
+  "expectedStatus": 200,
+  "scenario": "Contrato OpenAPI em JSON.",
+  "maxBodyLines": 40,
+  "schema": {
+    "type": "object"
+  },
+  "schemaOrigin": {
+    "where": "paths./docs.json.get.responses.200",
+    "what": "schema inline {\"type\":\"object\"}"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 4,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/docs.json",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "8f100ccf-ddad-439b-9e6f-2b625822f5b7",
+    "bodyText": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"API de Compras\",\"version\":\"1.0.0\",\"description\":\"API REST para **controle de compras**: cadastro e login de usuários, consulta de produtos e realização de compras.\\n\\n## Como usar (passo a passo)\\n1. Cadastre um usuário em `POST /auth/register` ou use um dos usuários de teste (veja o README).\\n2. Faça login em `POST /auth/login` e copie o valor de `accessToken`.\\n3. Clique em **Authorize** (cadeado), cole o token (sem o prefixo `Bearer`) e confirme.\\n4. Consulte os produtos e realize compras com `POST /purchases`.\\n\\n## Autenticação\\nAs rotas de produtos e compras exigem o cabeçalho `Authorization: Bearer <accessToken>` (token JWT).\\nO token expira após o tempo informado em `expiresIn` (segundos) no login.\\n\\n## Convenções\\n- Valores monetários em reais (BRL), com duas casas decimais.\\n- Datas no formato ISO 8601, em UTC.\\n- Toda resposta traz o cabeçalho `X-Request-Id`. Você também pode enviá-lo na requisição para rastrear a chamada nos logs.\\n- Erros seguem sempre o formato `{ \\\"error\\\": { \\\"code\\\", \\\"message\\\", \\\"details\\\", \\\"requestId\\\" } }`. Use `code` (estável) em vez de `message` para tratar erros.\\n- O banco de dados é em memória: tudo volta ao estado inicial (dados de teste) quando a API reinicia.\\n\\n## Códigos de erro\\n| Código | HTTP | Quando ocorre |\\n|---|---|---|\\n| `VALIDATION_ERROR` | 400 | Parâmetros ou corpo com campos inválidos (veja `details`) |\\n| `INVALID_JSON` | 400 | O corpo da requisição não é um JSON válido |\\n| `TOKEN_MISSING` | 401 | Cabeçalho `Authorization` não informado |\\n| `INVALID_TOKEN` | 401 | Token malformado, com assinatura inválida ou de usuário inexistente |\\n| `TOKEN_EXPIRED` | 401 | Token expirado: faça login novamente |\\n| `INVALID_CREDENTIALS` | 401 | E-mail ou senha incorretos no login |\\n| `PRODUCT_NOT_FOUND` | 404 / 422 | Produto inexistente (404 na consulta; 422 dentro de uma compra) |\\n| `PURCHASE_NOT_FOUND` | 404 | Compra inexistente ou de outro usuário |\\n| `ROUTE_NOT_FOUND` | 404 | Rota ou verbo inexistente |\\n| `EMAIL_ALREADY_REGISTERED` | 409 | E-mail já cadastrado |\\n| `INSUFFICIENT_STOCK` | 409 | Estoque insuficiente para algum item da compra |\\n| `PAYLOAD_TOO_LARGE` | 413 | Corpo da requisição maior que 100 KB |\\n| `INTERNAL_ERROR` | 500 | Falha inesperada: informe o `requestId` para investigar nos logs |\\n\"},\"servers\":[{\"url\":\"/\",\"description\":\"Servidor atual\"}],\"tags\":[{\"name\":\"Saúde\",\"description\":\"Verificação de disponibilidade da API.\"},{\"name\":\"Autenticação\",\"description\":\"Cadastro e login de usuários.\"},{\"name\":\"Produtos\",\"description\":\"Catálogo de produtos (somente leitura).\"},{\"name\":\"Compras\",\"description\":\"Realização e consulta das compras do usuário autenticado.\"},{\"name\":\"Documentação\",\"description\":\"Contrato OpenAPI desta API.\"}],\"security\":[{\"bearerAuth\":[]}],\"paths\":{\"/health\":{\"get\":{\"tags\":[\"Saúde\"],\"summary\":\"Verifica se a API está de pé e saudável\",\"description\":\"Retorna `200` quando todas as verificações passam e `503` quando alguma falha (por exemplo, banco de dados indisponível).\\nNão exige autenticação.\\n\",\"operationId\":\"getHealth\",\"security\":[],\"responses\":{\"200\":{\"description\":\"API saudável.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/HealthResponse\"},\"example\":{\"status\":\"ok\",\"timestamp\":\"2026-12-02T01:30:00.000Z\",\"uptimeSeconds\":125,\"version\":\"1.0.0\",\"environment\":\"development\",\"checks\":{\"database\":{\"status\":\"up\",\"responseTimeMs\":0.05}}}}}},\"503\":{\"description\":\"API de pé, porém com alguma dependência indisponível.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/HealthResponse\"},\"example\":{\"status\":\"error\",\"timestamp\":\"2026-12-02T01:30:00.000Z\",\"uptimeSeconds\":125,\"version\":\"1.0.0\",\"environment\":\"development\",\"checks\":{\"database\":{\"status\":\"down\"}}}}}}}}},\"/auth/register\":{\"post\":{\"tags\":[\"Autenticação\"],\"summary\":\"Cadastra um novo usuário\",\"description\":\"Cria um usuário. O e-mail é normalizado para minúsculas e deve ser único.\\nA senha precisa ter de 8 a 128 caracteres, com pelo menos uma letra e um número, e é armazenada somente como hash (scrypt).\\n\",\"operationId\":\"registerUser\",\"security\":[],\"requestBody\":{\"required\":true,\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/RegisterRequest\"},\"example\":{\"name\":\"Maria Oliveira\",\"email\":\"maria.oliveira@example.com\",\"password\":\"Senha@123\"}}}},\"responses\":{\"201\":{\"description\":\"Usuário cadastrado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/User\"},\"example\":{\"id\":4,\"name\":\"Maria Oliveira\",\"email\":\"maria.oliveira@example.com\",\"createdAt\":\"2026-12-02T01:30:00.000Z\"}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"409\":{\"description\":\"Já existe um usuário com este e-mail.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"EMAIL_ALREADY_REGISTERED\",\"message\":\"E-mail já cadastrado\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/auth/login\":{\"post\":{\"tags\":[\"Autenticação\"],\"summary\":\"Autentica o usuário e gera o token JWT\",\"description\":\"Valida e-mail e senha e devolve um token JWT (`accessToken`) para ser enviado no cabeçalho `Authorization: Bearer <token>`.\\nPor segurança, a mesma resposta é dada para e-mail inexistente e senha incorreta.\\n\",\"operationId\":\"loginUser\",\"security\":[],\"requestBody\":{\"required\":true,\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/LoginRequest\"},\"example\":{\"email\":\"ana.souza@example.com\",\"password\":\"Senha@123\"}}}},\"responses\":{\"200\":{\"description\":\"Login realizado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/LoginResponse\"},\"example\":{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsInN1YiI6IjEiLCJpYXQiOjE3NjQ2NDAyMDAsImV4cCI6MTc2NDY0MzgwMH0.assinatura-de-exemplo\",\"tokenType\":\"Bearer\",\"expiresIn\":3600,\"user\":{\"id\":1,\"name\":\"Ana Souza\",\"email\":\"ana.souza@example.com\",\"createdAt\":\"2026-12-02T01:00:00.000Z\"}}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"401\":{\"description\":\"E-mail ou senha incorretos.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"},\"WWW-Authenticate\":{\"$ref\":\"#/components/headers/WwwAuthenticate\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"E-mail ou senha inválidos\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/products\":{\"get\":{\"tags\":[\"Produtos\"],\"summary\":\"Lista os produtos\",\"description\":\"Retorna todos os produtos do catálogo, ordenados por `id`, com o estoque atual.\",\"operationId\":\"listProducts\",\"responses\":{\"200\":{\"description\":\"Lista de produtos.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/components/schemas/Product\"}},\"example\":[{\"id\":1,\"name\":\"Arroz Branco Tipo 1 5kg\",\"description\":\"Pacote de arroz branco tipo 1 com 5kg.\",\"price\":29.9,\"stock\":98,\"createdAt\":\"2026-12-02T01:00:00.000Z\"},{\"id\":2,\"name\":\"Feijão Carioca 1kg\",\"description\":\"Feijão carioca tipo 1, pacote de 1kg.\",\"price\":8.49,\"stock\":147,\"createdAt\":\"2026-12-02T01:00:00.000Z\"}]}}},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/products/{id}\":{\"get\":{\"tags\":[\"Produtos\"],\"summary\":\"Consulta um produto\",\"operationId\":\"getProduct\",\"parameters\":[{\"$ref\":\"#/components/parameters/ResourceId\"}],\"responses\":{\"200\":{\"description\":\"Produto encontrado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/Product\"},\"example\":{\"id\":1,\"name\":\"Arroz Branco Tipo 1 5kg\",\"description\":\"Pacote de arroz branco tipo 1 com 5kg.\",\"price\":29.9,\"stock\":98,\"createdAt\":\"2026-12-02T01:00:00.000Z\"}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"404\":{\"description\":\"Produto não encontrado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"PRODUCT_NOT_FOUND\",\"message\":\"Produto não encontrado\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/purchases\":{\"post\":{\"tags\":[\"Compras\"],\"summary\":\"Realiza uma compra\",\"description\":\"Cria uma compra para o usuário autenticado a partir de uma lista de produtos e quantidades.\\n\\n- Os preços são sempre os do cadastro de produtos no momento da compra (não são enviados pelo cliente).\\n- Se o mesmo `productId` aparecer em mais de um item, as quantidades são somadas.\\n- O estoque é validado e baixado na mesma transação: ou a compra inteira é registrada, ou nada é alterado.\\n- Máximo de 50 itens por compra e de 1000 unidades por item.\\n\",\"operationId\":\"createPurchase\",\"requestBody\":{\"required\":true,\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/CreatePurchaseRequest\"},\"example\":{\"items\":[{\"productId\":1,\"quantity\":2},{\"productId\":3,\"quantity\":1}]}}}},\"responses\":{\"201\":{\"description\":\"Compra realizada.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"},\"Location\":{\"description\":\"URL da compra criada.\",\"schema\":{\"type\":\"string\",\"example\":\"/purchases/4\"}}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/Purchase\"},\"example\":{\"id\":4,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":78.7,\"createdAt\":\"2026-12-02T01:30:00.000Z\"}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"409\":{\"description\":\"Estoque insuficiente para pelo menos um item. Nada foi alterado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"Estoque insuficiente para um ou mais produtos\",\"details\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"requested\":10,\"available\":5}],\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"422\":{\"description\":\"Algum `productId` informado não existe. Nada foi alterado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"PRODUCT_NOT_FOUND\",\"message\":\"Um ou mais produtos informados não existem\",\"details\":[{\"productId\":999}],\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}},\"get\":{\"tags\":[\"Compras\"],\"summary\":\"Lista as compras do usuário autenticado\",\"description\":\"Retorna apenas as compras do usuário dono do token, da mais recente para a mais antiga. Lista vazia se ele ainda não comprou nada.\",\"operationId\":\"listPurchases\",\"responses\":{\"200\":{\"description\":\"Lista de compras.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/components/schemas/Purchase\"}},\"example\":[{\"id\":3,\"userId\":1,\"items\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"unitPrice\":39.9,\"quantity\":1,\"subtotal\":39.9},{\"productId\":9,\"productName\":\"Papel Higiênico 12 rolos\",\"unitPrice\":21.9,\"quantity\":2,\"subtotal\":43.8}],\"total\":83.7,\"createdAt\":\"2026-12-02T01:00:00.000Z\"}]}}},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/purchases/{id}\":{\"get\":{\"tags\":[\"Compras\"],\"summary\":\"Consulta uma compra do usuário autenticado\",\"description\":\"Compras de outros usuários são tratadas como inexistentes (`404`).\",\"operationId\":\"getPurchase\",\"parameters\":[{\"$ref\":\"#/components/parameters/ResourceId\"}],\"responses\":{\"200\":{\"description\":\"Compra encontrada.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/Purchase\"},\"example\":{\"id\":3,\"userId\":1,\"items\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"unitPrice\":39.9,\"quantity\":1,\"subtotal\":39.9},{\"productId\":9,\"productName\":\"Papel Higiênico 12 rolos\",\"unitPrice\":21.9,\"quantity\":2,\"subtotal\":43.8}],\"total\":83.7,\"createdAt\":\"2026-12-02T01:00:00.000Z\"}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"404\":{\"description\":\"Compra não encontrada (ou pertencente a outro usuário).\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"PURCHASE_NOT_FOUND\",\"message\":\"Compra não encontrada\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/\":{\"get\":{\"tags\":[\"Documentação\"],\"summary\":\"Redireciona para a documentação\",\"description\":\"Atalho para quem abre o endereço base da API no navegador. Responde `302` apontando para `/docs`.\",\"operationId\":\"redirectToDocs\",\"security\":[],\"responses\":{\"302\":{\"description\":\"Redirecionamento para a página do Swagger UI.\",\"headers\":{\"Location\":{\"description\":\"Destino do redirecionamento.\",\"schema\":{\"type\":\"string\",\"example\":\"/docs\"}}}}}}},\"/docs\":{\"get\":{\"tags\":[\"Documentação\"],\"summary\":\"Página do Swagger UI\",\"description\":\"Renderiza esta documentação (HTML). Os arquivos do Swagger UI são carregados de um CDN.\",\"operationId\":\"getDocsPage\",\"security\":[],\"responses\":{\"200\":{\"description\":\"Página HTML do Swagger UI.\",\"content\":{\"text/html\":{\"schema\":{\"type\":\"string\"}}}}}}},\"/docs.json\":{\"get\":{\"tags\":[\"Documentação\"],\"summary\":\"Contrato OpenAPI em JSON\",\"description\":\"Útil para importar a API no Postman, Insomnia ou gerar clientes.\",\"operationId\":\"getOpenApiSpec\",\"security\":[],\"responses\":{\"200\":{\"description\":\"Documento OpenAPI 3.0.\",\"content\":{\"application/json\":{\"schema\":{\"type\":\"object\"}}}}}}}},\"components\":{\"securitySchemes\":{\"bearerAuth\":{\"type\":\"http\",\"scheme\":\"bearer\",\"bearerFormat\":\"JWT\",\"description\":\"Informe o `accessToken` obtido em `POST /auth/login` (sem o prefixo `Bearer`).\"}},\"parameters\":{\"ResourceId\":{\"name\":\"id\",\"in\":\"path\",\"required\":true,\"description\":\"Identificador numérico do recurso (inteiro positivo).\",\"schema\":{\"type\":\"integer\",\"minimum\":1,\"example\":1}}},\"headers\":{\"RequestId\":{\"description\":\"Identificador da requisição. Use-o para localizar os eventos nos logs.\",\"schema\":{\"type\":\"string\",\"example\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}},\"WwwAuthenticate\":{\"description\":\"Esquema de autenticação esperado.\",\"schema\":{\"type\":\"string\",\"example\":\"Bearer realm=\\\"compras-api\\\"\"}}},\"responses\":{\"ValidationError\":{\"description\":\"Dados da requisição inválidos (`VALIDATION_ERROR`) ou corpo que não é um JSON válido (`INVALID_JSON`).\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"examples\":{\"camposInvalidos\":{\"summary\":\"Campos inválidos\",\"value\":{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"body\",\"field\":\"email\",\"message\":\"E-mail inválido\"},{\"location\":\"body\",\"field\":\"password\",\"message\":\"Deve ter pelo menos 8 caracteres\"}],\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}},\"jsonInvalido\":{\"summary\":\"JSON malformado\",\"value\":{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"O corpo da requisição não é um JSON válido\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}}}},\"Unauthorized\":{\"description\":\"Token ausente, inválido ou expirado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"},\"WWW-Authenticate\":{\"$ref\":\"#/components/headers/WwwAuthenticate\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"examples\":{\"tokenAusente\":{\"summary\":\"Cabeçalho Authorization não informado\",\"value\":{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}},\"tokenInvalido\":{\"summary\":\"Token inválido\",\"value\":{\"error\":{\"code\":\"INVALID_TOKEN\",\"message\":\"Token inválido\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}},\"tokenExpirado\":{\"summary\":\"Token expirado\",\"value\":{\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"Token expirado\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}}}},\"InternalError\":{\"description\":\"Falha inesperada. Use o `requestId` para localizar o erro (com stack trace) em `logs/error.log`.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"Erro interno do servidor\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}}},\"schemas\":{\"RegisterRequest\":{\"type\":\"object\",\"required\":[\"name\",\"email\",\"password\"],\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":2,\"maxLength\":100,\"example\":\"Maria Oliveira\"},\"email\":{\"type\":\"string\",\"format\":\"email\",\"maxLength\":254,\"description\":\"Convertido para minúsculas. Deve ser único.\",\"example\":\"maria.oliveira@example.com\"},\"password\":{\"type\":\"string\",\"format\":\"password\",\"minLength\":8,\"maxLength\":128,\"description\":\"Pelo menos uma letra e um número.\",\"example\":\"Senha@123\"}}},\"LoginRequest\":{\"type\":\"object\",\"required\":[\"email\",\"password\"],\"properties\":{\"email\":{\"type\":\"string\",\"format\":\"email\",\"example\":\"ana.souza@example.com\"},\"password\":{\"type\":\"string\",\"format\":\"password\",\"example\":\"Senha@123\"}}},\"User\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"email\",\"createdAt\"],\"properties\":{\"id\":{\"type\":\"integer\",\"example\":1},\"name\":{\"type\":\"string\",\"example\":\"Ana Souza\"},\"email\":{\"type\":\"string\",\"format\":\"email\",\"example\":\"ana.souza@example.com\"},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"example\":\"2026-12-02T01:00:00.000Z\"}}},\"LoginResponse\":{\"type\":\"object\",\"required\":[\"accessToken\",\"tokenType\",\"expiresIn\",\"user\"],\"properties\":{\"accessToken\":{\"type\":\"string\",\"description\":\"Token JWT assinado (HS256). Envie no cabeçalho `Authorization: Bearer <accessToken>`.\",\"example\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsInN1YiI6IjEiLCJpYXQiOjE3NjQ2NDAyMDAsImV4cCI6MTc2NDY0MzgwMH0.assinatura-de-exemplo\"},\"tokenType\":{\"type\":\"string\",\"enum\":[\"Bearer\"]},\"expiresIn\":{\"type\":\"integer\",\"description\":\"Validade do token, em segundos.\",\"example\":3600},\"user\":{\"$ref\":\"#/components/schemas/User\"}}},\"Product\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"description\",\"price\",\"stock\",\"createdAt\"],\"properties\":{\"id\":{\"type\":\"integer\",\"example\":1},\"name\":{\"type\":\"string\",\"example\":\"Arroz Branco Tipo 1 5kg\"},\"description\":{\"type\":\"string\",\"nullable\":true,\"example\":\"Pacote de arroz branco tipo 1 com 5kg.\"},\"price\":{\"type\":\"number\",\"format\":\"double\",\"description\":\"Preço unitário em reais (BRL).\",\"example\":29.9},\"stock\":{\"type\":\"integer\",\"minimum\":0,\"description\":\"Unidades disponíveis em estoque.\",\"example\":98},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"example\":\"2026-12-02T01:00:00.000Z\"}}},\"PurchaseItemRequest\":{\"type\":\"object\",\"required\":[\"productId\",\"quantity\"],\"properties\":{\"productId\":{\"type\":\"integer\",\"minimum\":1,\"example\":1},\"quantity\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":1000,\"example\":2}}},\"CreatePurchaseRequest\":{\"type\":\"object\",\"required\":[\"items\"],\"properties\":{\"items\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":50,\"items\":{\"$ref\":\"#/components/schemas/PurchaseItemRequest\"}}}},\"PurchaseItem\":{\"type\":\"object\",\"required\":[\"productId\",\"productName\",\"unitPrice\",\"quantity\",\"subtotal\"],\"properties\":{\"productId\":{\"type\":\"integer\",\"example\":1},\"productName\":{\"type\":\"string\",\"description\":\"Nome do produto no momento da compra.\",\"example\":\"Arroz Branco Tipo 1 5kg\"},\"unitPrice\":{\"type\":\"number\",\"format\":\"double\",\"description\":\"Preço unitário no momento da compra, em reais (BRL).\",\"example\":29.9},\"quantity\":{\"type\":\"integer\",\"example\":2},\"subtotal\":{\"type\":\"number\",\"format\":\"double\",\"description\":\"unitPrice x quantity, em reais (BRL).\",\"example\":59.8}}},\"Purchase\":{\"type\":\"object\",\"required\":[\"id\",\"userId\",\"items\",\"total\",\"createdAt\"],\"properties\":{\"id\":{\"type\":\"integer\",\"example\":4},\"userId\":{\"type\":\"integer\",\"example\":1},\"items\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/components/schemas/PurchaseItem\"}},\"total\":{\"type\":\"number\",\"format\":\"double\",\"description\":\"Soma dos subtotais, em reais (BRL).\",\"example\":78.7},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"example\":\"2026-12-02T01:30:00.000Z\"}}},\"HealthResponse\":{\"type\":\"object\",\"required\":[\"status\",\"timestamp\",\"uptimeSeconds\",\"version\",\"environment\",\"checks\"],\"properties\":{\"status\":{\"type\":\"string\",\"enum\":[\"ok\",\"error\"],\"description\":\"`ok` somente se todas as verificações passaram.\"},\"timestamp\":{\"type\":\"string\",\"format\":\"date-time\",\"example\":\"2026-12-02T01:30:00.000Z\"},\"uptimeSeconds\":{\"type\":\"integer\",\"description\":\"Tempo desde que o processo foi iniciado.\",\"example\":125},\"version\":{\"type\":\"string\",\"example\":\"1.0.0\"},\"environment\":{\"type\":\"string\",\"example\":\"development\"},\"checks\":{\"type\":\"object\",\"required\":[\"database\"],\"properties\":{\"database\":{\"type\":\"object\",\"required\":[\"status\"],\"properties\":{\"status\":{\"type\":\"string\",\"enum\":[\"up\",\"down\"],\"example\":\"up\"},\"responseTimeMs\":{\"type\":\"number\",\"description\":\"Tempo de resposta do banco (presente quando `status` é `up`).\",\"example\":0.05}}}}}}},\"ErrorResponse\":{\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"object\",\"required\":[\"code\",\"message\",\"requestId\"],\"properties\":{\"code\":{\"type\":\"string\",\"description\":\"Código estável do erro. Use-o (em vez da mensagem) para tratar erros no cliente.\",\"example\":\"VALIDATION_ERROR\"},\"message\":{\"type\":\"string\",\"description\":\"Mensagem legível, em português.\",\"example\":\"Dados da requisição inválidos\"},\"details\":{\"type\":\"array\",\"description\":\"Informações adicionais, presentes apenas em alguns erros:\\ncampos inválidos (`location`, `field`, `message`), produtos sem estoque (`productId`, `productName`, `requested`, `available`)\\nou produtos inexistentes (`productId`).\\n\",\"items\":{\"type\":\"object\",\"additionalProperties\":true},\"example\":[{\"location\":\"body\",\"field\":\"email\",\"message\":\"E-mail inválido\"}]},\"requestId\":{\"type\":\"string\",\"description\":\"Mesmo valor do cabeçalho `X-Request-Id`. Use-o para localizar o evento nos logs.\",\"example\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}}}}}",
+    "bodyJson": {
+      "openapi": "3.0.3",
+      "info": {
+        "title": "API de Compras",
+        "version": "1.0.0",
+        "description": "API REST para **controle de compras**: cadastro e login de usuários, consulta de produtos e realização de compras.\n\n## Como usar (passo a passo)\n1. Cadastre um usuário em `POST /auth/register` ou use um dos usuários de teste (veja o README).\n2. Faça login em `POST /auth/login` e copie o valor de `accessToken`.\n3. Clique em **Authorize** (cadeado), cole o token (sem o prefixo `Bearer`) e confirme.\n4. Consulte os produtos e realize compras com `POST /purchases`.\n\n## Autenticação\nAs rotas de produtos e compras exigem o cabeçalho `Authorization: Bearer <accessToken>` (token JWT).\nO token expira após o tempo informado em `expiresIn` (segundos) no login.\n\n## Convenções\n- Valores monetários em reais (BRL), com duas casas decimais.\n- Datas no formato ISO 8601, em UTC.\n- Toda resposta traz o cabeçalho `X-Request-Id`. Você também pode enviá-lo na requisição para rastrear a chamada nos logs.\n- Erros seguem sempre o formato `{ \"error\": { \"code\", \"message\", \"details\", \"requestId\" } }`. Use `code` (estável) em vez de `message` para tratar erros.\n- O banco de dados é em memória: tudo volta ao estado inicial (dados de teste) quando a API reinicia.\n\n## Códigos de erro\n| Código | HTTP | Quando ocorre |\n|---|---|---|\n| `VALIDATION_ERROR` | 400 | Parâmetros ou corpo com campos inválidos (veja `details`) |\n| `INVALID_JSON` | 400 | O corpo da requisição não é um JSON válido |\n| `TOKEN_MISSING` | 401 | Cabeçalho `Authorization` não informado |\n| `INVALID_TOKEN` | 401 | Token malformado, com assinatura inválida ou de usuário inexistente |\n| `TOKEN_EXPIRED` | 401 | Token expirado: faça login novamente |\n| `INVALID_CREDENTIALS` | 401 | E-mail ou senha incorretos no login |\n| `PRODUCT_NOT_FOUND` | 404 / 422 | Produto inexistente (404 na consulta; 422 dentro de uma compra) |\n| `PURCHASE_NOT_FOUND` | 404 | Compra inexistente ou de outro usuário |\n| `ROUTE_NOT_FOUND` | 404 | Rota ou verbo inexistente |\n| `EMAIL_ALREADY_REGISTERED` | 409 | E-mail já cadastrado |\n| `INSUFFICIENT_STOCK` | 409 | Estoque insuficiente para algum item da compra |\n| `PAYLOAD_TOO_LARGE` | 413 | Corpo da requisição maior que 100 KB |\n| `INTERNAL_ERROR` | 500 | Falha inesperada: informe o `requestId` para investigar nos logs |\n"
+      },
+      "servers": [
+        {
+          "url": "/",
+          "description": "Servidor atual"
+        }
+      ],
+      "tags": [
+        {
+          "name": "Saúde",
+          "description": "Verificação de disponibilidade da API."
+        },
+        {
+          "name": "Autenticação",
+          "description": "Cadastro e login de usuários."
+        },
+        {
+          "name": "Produtos",
+          "description": "Catálogo de produtos (somente leitura)."
+        },
+        {
+          "name": "Compras",
+          "description": "Realização e consulta das compras do usuário autenticado."
+        },
+        {
+          "name": "Documentação",
+          "description": "Contrato OpenAPI desta API."
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "paths": {
+        "/health": {
+          "get": {
+            "tags": [
+              "Saúde"
+            ],
+            "summary": "Verifica se a API está de pé e saudável",
+            "description": "Retorna `200` quando todas as verificações passam e `503` quando alguma falha (por exemplo, banco de dados indisponível).\nNão exige autenticação.\n",
+            "operationId": "getHealth",
+            "security": [],
+            "responses": {
+              "200": {
+                "description": "API saudável.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HealthResponse"
+                    },
+                    "example": {
+                      "status": "ok",
+                      "timestamp": "2026-12-02T01:30:00.000Z",
+                      "uptimeSeconds": 125,
+                      "version": "1.0.0",
+                      "environment": "development",
+                      "checks": {
+                        "database": {
+                          "status": "up",
+                          "responseTimeMs": 0.05
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "503": {
+                "description": "API de pé, porém com alguma dependência indisponível.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/HealthResponse"
+                    },
+                    "example": {
+                      "status": "error",
+                      "timestamp": "2026-12-02T01:30:00.000Z",
+                      "uptimeSeconds": 125,
+                      "version": "1.0.0",
+                      "environment": "development",
+                      "checks": {
+                        "database": {
+                          "status": "down"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/auth/register": {
+          "post": {
+            "tags": [
+              "Autenticação"
+            ],
+            "summary": "Cadastra um novo usuário",
+            "description": "Cria um usuário. O e-mail é normalizado para minúsculas e deve ser único.\nA senha precisa ter de 8 a 128 caracteres, com pelo menos uma letra e um número, e é armazenada somente como hash (scrypt).\n",
+            "operationId": "registerUser",
+            "security": [],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/RegisterRequest"
+                  },
+                  "example": {
+                    "name": "Maria Oliveira",
+                    "email": "maria.oliveira@example.com",
+                    "password": "Senha@123"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Usuário cadastrado.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/User"
+                    },
+                    "example": {
+                      "id": 4,
+                      "name": "Maria Oliveira",
+                      "email": "maria.oliveira@example.com",
+                      "createdAt": "2026-12-02T01:30:00.000Z"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "$ref": "#/components/responses/ValidationError"
+              },
+              "409": {
+                "description": "Já existe um usuário com este e-mail.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "example": {
+                      "error": {
+                        "code": "EMAIL_ALREADY_REGISTERED",
+                        "message": "E-mail já cadastrado",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              },
+              "500": {
+                "$ref": "#/components/responses/InternalError"
+              }
+            }
+          }
+        },
+        "/auth/login": {
+          "post": {
+            "tags": [
+              "Autenticação"
+            ],
+            "summary": "Autentica o usuário e gera o token JWT",
+            "description": "Valida e-mail e senha e devolve um token JWT (`accessToken`) para ser enviado no cabeçalho `Authorization: Bearer <token>`.\nPor segurança, a mesma resposta é dada para e-mail inexistente e senha incorreta.\n",
+            "operationId": "loginUser",
+            "security": [],
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/LoginRequest"
+                  },
+                  "example": {
+                    "email": "ana.souza@example.com",
+                    "password": "Senha@123"
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Login realizado.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/LoginResponse"
+                    },
+                    "example": {
+                      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsInN1YiI6IjEiLCJpYXQiOjE3NjQ2NDAyMDAsImV4cCI6MTc2NDY0MzgwMH0.assinatura-de-exemplo",
+                      "tokenType": "Bearer",
+                      "expiresIn": 3600,
+                      "user": {
+                        "id": 1,
+                        "name": "Ana Souza",
+                        "email": "ana.souza@example.com",
+                        "createdAt": "2026-12-02T01:00:00.000Z"
+                      }
+                    }
+                  }
+                }
+              },
+              "400": {
+                "$ref": "#/components/responses/ValidationError"
+              },
+              "401": {
+                "description": "E-mail ou senha incorretos.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  },
+                  "WWW-Authenticate": {
+                    "$ref": "#/components/headers/WwwAuthenticate"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "example": {
+                      "error": {
+                        "code": "INVALID_CREDENTIALS",
+                        "message": "E-mail ou senha inválidos",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              },
+              "500": {
+                "$ref": "#/components/responses/InternalError"
+              }
+            }
+          }
+        },
+        "/products": {
+          "get": {
+            "tags": [
+              "Produtos"
+            ],
+            "summary": "Lista os produtos",
+            "description": "Retorna todos os produtos do catálogo, ordenados por `id`, com o estoque atual.",
+            "operationId": "listProducts",
+            "responses": {
+              "200": {
+                "description": "Lista de produtos.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Product"
+                      }
+                    },
+                    "example": [
+                      {
+                        "id": 1,
+                        "name": "Arroz Branco Tipo 1 5kg",
+                        "description": "Pacote de arroz branco tipo 1 com 5kg.",
+                        "price": 29.9,
+                        "stock": 98,
+                        "createdAt": "2026-12-02T01:00:00.000Z"
+                      },
+                      {
+                        "id": 2,
+                        "name": "Feijão Carioca 1kg",
+                        "description": "Feijão carioca tipo 1, pacote de 1kg.",
+                        "price": 8.49,
+                        "stock": 147,
+                        "createdAt": "2026-12-02T01:00:00.000Z"
+                      }
+                    ]
+                  }
+                }
+              },
+              "401": {
+                "$ref": "#/components/responses/Unauthorized"
+              },
+              "500": {
+                "$ref": "#/components/responses/InternalError"
+              }
+            }
+          }
+        },
+        "/products/{id}": {
+          "get": {
+            "tags": [
+              "Produtos"
+            ],
+            "summary": "Consulta um produto",
+            "operationId": "getProduct",
+            "parameters": [
+              {
+                "$ref": "#/components/parameters/ResourceId"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Produto encontrado.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Product"
+                    },
+                    "example": {
+                      "id": 1,
+                      "name": "Arroz Branco Tipo 1 5kg",
+                      "description": "Pacote de arroz branco tipo 1 com 5kg.",
+                      "price": 29.9,
+                      "stock": 98,
+                      "createdAt": "2026-12-02T01:00:00.000Z"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "$ref": "#/components/responses/ValidationError"
+              },
+              "401": {
+                "$ref": "#/components/responses/Unauthorized"
+              },
+              "404": {
+                "description": "Produto não encontrado.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "example": {
+                      "error": {
+                        "code": "PRODUCT_NOT_FOUND",
+                        "message": "Produto não encontrado",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              },
+              "500": {
+                "$ref": "#/components/responses/InternalError"
+              }
+            }
+          }
+        },
+        "/purchases": {
+          "post": {
+            "tags": [
+              "Compras"
+            ],
+            "summary": "Realiza uma compra",
+            "description": "Cria uma compra para o usuário autenticado a partir de uma lista de produtos e quantidades.\n\n- Os preços são sempre os do cadastro de produtos no momento da compra (não são enviados pelo cliente).\n- Se o mesmo `productId` aparecer em mais de um item, as quantidades são somadas.\n- O estoque é validado e baixado na mesma transação: ou a compra inteira é registrada, ou nada é alterado.\n- Máximo de 50 itens por compra e de 1000 unidades por item.\n",
+            "operationId": "createPurchase",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CreatePurchaseRequest"
+                  },
+                  "example": {
+                    "items": [
+                      {
+                        "productId": 1,
+                        "quantity": 2
+                      },
+                      {
+                        "productId": 3,
+                        "quantity": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "responses": {
+              "201": {
+                "description": "Compra realizada.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  },
+                  "Location": {
+                    "description": "URL da compra criada.",
+                    "schema": {
+                      "type": "string",
+                      "example": "/purchases/4"
+                    }
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Purchase"
+                    },
+                    "example": {
+                      "id": 4,
+                      "userId": 1,
+                      "items": [
+                        {
+                          "productId": 1,
+                          "productName": "Arroz Branco Tipo 1 5kg",
+                          "unitPrice": 29.9,
+                          "quantity": 2,
+                          "subtotal": 59.8
+                        },
+                        {
+                          "productId": 3,
+                          "productName": "Café Torrado e Moído 500g",
+                          "unitPrice": 18.9,
+                          "quantity": 1,
+                          "subtotal": 18.9
+                        }
+                      ],
+                      "total": 78.7,
+                      "createdAt": "2026-12-02T01:30:00.000Z"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "$ref": "#/components/responses/ValidationError"
+              },
+              "401": {
+                "$ref": "#/components/responses/Unauthorized"
+              },
+              "409": {
+                "description": "Estoque insuficiente para pelo menos um item. Nada foi alterado.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "example": {
+                      "error": {
+                        "code": "INSUFFICIENT_STOCK",
+                        "message": "Estoque insuficiente para um ou mais produtos",
+                        "details": [
+                          {
+                            "productId": 10,
+                            "productName": "Azeite Extra Virgem 500ml",
+                            "requested": 10,
+                            "available": 5
+                          }
+                        ],
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              },
+              "422": {
+                "description": "Algum `productId` informado não existe. Nada foi alterado.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "example": {
+                      "error": {
+                        "code": "PRODUCT_NOT_FOUND",
+                        "message": "Um ou mais produtos informados não existem",
+                        "details": [
+                          {
+                            "productId": 999
+                          }
+                        ],
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              },
+              "500": {
+                "$ref": "#/components/responses/InternalError"
+              }
+            }
+          },
+          "get": {
+            "tags": [
+              "Compras"
+            ],
+            "summary": "Lista as compras do usuário autenticado",
+            "description": "Retorna apenas as compras do usuário dono do token, da mais recente para a mais antiga. Lista vazia se ele ainda não comprou nada.",
+            "operationId": "listPurchases",
+            "responses": {
+              "200": {
+                "description": "Lista de compras.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Purchase"
+                      }
+                    },
+                    "example": [
+                      {
+                        "id": 3,
+                        "userId": 1,
+                        "items": [
+                          {
+                            "productId": 10,
+                            "productName": "Azeite Extra Virgem 500ml",
+                            "unitPrice": 39.9,
+                            "quantity": 1,
+                            "subtotal": 39.9
+                          },
+                          {
+                            "productId": 9,
+                            "productName": "Papel Higiênico 12 rolos",
+                            "unitPrice": 21.9,
+                            "quantity": 2,
+                            "subtotal": 43.8
+                          }
+                        ],
+                        "total": 83.7,
+                        "createdAt": "2026-12-02T01:00:00.000Z"
+                      }
+                    ]
+                  }
+                }
+              },
+              "401": {
+                "$ref": "#/components/responses/Unauthorized"
+              },
+              "500": {
+                "$ref": "#/components/responses/InternalError"
+              }
+            }
+          }
+        },
+        "/purchases/{id}": {
+          "get": {
+            "tags": [
+              "Compras"
+            ],
+            "summary": "Consulta uma compra do usuário autenticado",
+            "description": "Compras de outros usuários são tratadas como inexistentes (`404`).",
+            "operationId": "getPurchase",
+            "parameters": [
+              {
+                "$ref": "#/components/parameters/ResourceId"
+              }
+            ],
+            "responses": {
+              "200": {
+                "description": "Compra encontrada.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Purchase"
+                    },
+                    "example": {
+                      "id": 3,
+                      "userId": 1,
+                      "items": [
+                        {
+                          "productId": 10,
+                          "productName": "Azeite Extra Virgem 500ml",
+                          "unitPrice": 39.9,
+                          "quantity": 1,
+                          "subtotal": 39.9
+                        },
+                        {
+                          "productId": 9,
+                          "productName": "Papel Higiênico 12 rolos",
+                          "unitPrice": 21.9,
+                          "quantity": 2,
+                          "subtotal": 43.8
+                        }
+                      ],
+                      "total": 83.7,
+                      "createdAt": "2026-12-02T01:00:00.000Z"
+                    }
+                  }
+                }
+              },
+              "400": {
+                "$ref": "#/components/responses/ValidationError"
+              },
+              "401": {
+                "$ref": "#/components/responses/Unauthorized"
+              },
+              "404": {
+                "description": "Compra não encontrada (ou pertencente a outro usuário).",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "example": {
+                      "error": {
+                        "code": "PURCHASE_NOT_FOUND",
+                        "message": "Compra não encontrada",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              },
+              "500": {
+                "$ref": "#/components/responses/InternalError"
+              }
+            }
+          }
+        },
+        "/": {
+          "get": {
+            "tags": [
+              "Documentação"
+            ],
+            "summary": "Redireciona para a documentação",
+            "description": "Atalho para quem abre o endereço base da API no navegador. Responde `302` apontando para `/docs`.",
+            "operationId": "redirectToDocs",
+            "security": [],
+            "responses": {
+              "302": {
+                "description": "Redirecionamento para a página do Swagger UI.",
+                "headers": {
+                  "Location": {
+                    "description": "Destino do redirecionamento.",
+                    "schema": {
+                      "type": "string",
+                      "example": "/docs"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/docs": {
+          "get": {
+            "tags": [
+              "Documentação"
+            ],
+            "summary": "Página do Swagger UI",
+            "description": "Renderiza esta documentação (HTML). Os arquivos do Swagger UI são carregados de um CDN.",
+            "operationId": "getDocsPage",
+            "security": [],
+            "responses": {
+              "200": {
+                "description": "Página HTML do Swagger UI.",
+                "content": {
+                  "text/html": {
+                    "schema": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "/docs.json": {
+          "get": {
+            "tags": [
+              "Documentação"
+            ],
+            "summary": "Contrato OpenAPI em JSON",
+            "description": "Útil para importar a API no Postman, Insomnia ou gerar clientes.",
+            "operationId": "getOpenApiSpec",
+            "security": [],
+            "responses": {
+              "200": {
+                "description": "Documento OpenAPI 3.0.",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "components": {
+        "securitySchemes": {
+          "bearerAuth": {
+            "type": "http",
+            "scheme": "bearer",
+            "bearerFormat": "JWT",
+            "description": "Informe o `accessToken` obtido em `POST /auth/login` (sem o prefixo `Bearer`)."
+          }
+        },
+        "parameters": {
+          "ResourceId": {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identificador numérico do recurso (inteiro positivo).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "example": 1
+            }
+          }
+        },
+        "headers": {
+          "RequestId": {
+            "description": "Identificador da requisição. Use-o para localizar os eventos nos logs.",
+            "schema": {
+              "type": "string",
+              "example": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+            }
+          },
+          "WwwAuthenticate": {
+            "description": "Esquema de autenticação esperado.",
+            "schema": {
+              "type": "string",
+              "example": "Bearer realm=\"compras-api\""
+            }
+          }
+        },
+        "responses": {
+          "ValidationError": {
+            "description": "Dados da requisição inválidos (`VALIDATION_ERROR`) ou corpo que não é um JSON válido (`INVALID_JSON`).",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "camposInvalidos": {
+                    "summary": "Campos inválidos",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_ERROR",
+                        "message": "Dados da requisição inválidos",
+                        "details": [
+                          {
+                            "location": "body",
+                            "field": "email",
+                            "message": "E-mail inválido"
+                          },
+                          {
+                            "location": "body",
+                            "field": "password",
+                            "message": "Deve ter pelo menos 8 caracteres"
+                          }
+                        ],
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  },
+                  "jsonInvalido": {
+                    "summary": "JSON malformado",
+                    "value": {
+                      "error": {
+                        "code": "INVALID_JSON",
+                        "message": "O corpo da requisição não é um JSON válido",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "Unauthorized": {
+            "description": "Token ausente, inválido ou expirado.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              },
+              "WWW-Authenticate": {
+                "$ref": "#/components/headers/WwwAuthenticate"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "tokenAusente": {
+                    "summary": "Cabeçalho Authorization não informado",
+                    "value": {
+                      "error": {
+                        "code": "TOKEN_MISSING",
+                        "message": "Token de autenticação não informado",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  },
+                  "tokenInvalido": {
+                    "summary": "Token inválido",
+                    "value": {
+                      "error": {
+                        "code": "INVALID_TOKEN",
+                        "message": "Token inválido",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  },
+                  "tokenExpirado": {
+                    "summary": "Token expirado",
+                    "value": {
+                      "error": {
+                        "code": "TOKEN_EXPIRED",
+                        "message": "Token expirado",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "InternalError": {
+            "description": "Falha inesperada. Use o `requestId` para localizar o erro (com stack trace) em `logs/error.log`.",
+            "headers": {
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_ERROR",
+                    "message": "Erro interno do servidor",
+                    "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "schemas": {
+          "RegisterRequest": {
+            "type": "object",
+            "required": [
+              "name",
+              "email",
+              "password"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 100,
+                "example": "Maria Oliveira"
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "maxLength": 254,
+                "description": "Convertido para minúsculas. Deve ser único.",
+                "example": "maria.oliveira@example.com"
+              },
+              "password": {
+                "type": "string",
+                "format": "password",
+                "minLength": 8,
+                "maxLength": 128,
+                "description": "Pelo menos uma letra e um número.",
+                "example": "Senha@123"
+              }
+            }
+          },
+          "LoginRequest": {
+            "type": "object",
+            "required": [
+              "email",
+              "password"
+            ],
+            "properties": {
+              "email": {
+                "type": "string",
+                "format": "email",
+                "example": "ana.souza@example.com"
+              },
+              "password": {
+                "type": "string",
+                "format": "password",
+                "example": "Senha@123"
+              }
+            }
+          },
+          "User": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "email",
+              "createdAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1
+              },
+              "name": {
+                "type": "string",
+                "example": "Ana Souza"
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "example": "ana.souza@example.com"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-02T01:00:00.000Z"
+              }
+            }
+          },
+          "LoginResponse": {
+            "type": "object",
+            "required": [
+              "accessToken",
+              "tokenType",
+              "expiresIn",
+              "user"
+            ],
+            "properties": {
+              "accessToken": {
+                "type": "string",
+                "description": "Token JWT assinado (HS256). Envie no cabeçalho `Authorization: Bearer <accessToken>`.",
+                "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsInN1YiI6IjEiLCJpYXQiOjE3NjQ2NDAyMDAsImV4cCI6MTc2NDY0MzgwMH0.assinatura-de-exemplo"
+              },
+              "tokenType": {
+                "type": "string",
+                "enum": [
+                  "Bearer"
+                ]
+              },
+              "expiresIn": {
+                "type": "integer",
+                "description": "Validade do token, em segundos.",
+                "example": 3600
+              },
+              "user": {
+                "$ref": "#/components/schemas/User"
+              }
+            }
+          },
+          "Product": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "description",
+              "price",
+              "stock",
+              "createdAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 1
+              },
+              "name": {
+                "type": "string",
+                "example": "Arroz Branco Tipo 1 5kg"
+              },
+              "description": {
+                "type": "string",
+                "nullable": true,
+                "example": "Pacote de arroz branco tipo 1 com 5kg."
+              },
+              "price": {
+                "type": "number",
+                "format": "double",
+                "description": "Preço unitário em reais (BRL).",
+                "example": 29.9
+              },
+              "stock": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Unidades disponíveis em estoque.",
+                "example": 98
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-02T01:00:00.000Z"
+              }
+            }
+          },
+          "PurchaseItemRequest": {
+            "type": "object",
+            "required": [
+              "productId",
+              "quantity"
+            ],
+            "properties": {
+              "productId": {
+                "type": "integer",
+                "minimum": 1,
+                "example": 1
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000,
+                "example": 2
+              }
+            }
+          },
+          "CreatePurchaseRequest": {
+            "type": "object",
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "$ref": "#/components/schemas/PurchaseItemRequest"
+                }
+              }
+            }
+          },
+          "PurchaseItem": {
+            "type": "object",
+            "required": [
+              "productId",
+              "productName",
+              "unitPrice",
+              "quantity",
+              "subtotal"
+            ],
+            "properties": {
+              "productId": {
+                "type": "integer",
+                "example": 1
+              },
+              "productName": {
+                "type": "string",
+                "description": "Nome do produto no momento da compra.",
+                "example": "Arroz Branco Tipo 1 5kg"
+              },
+              "unitPrice": {
+                "type": "number",
+                "format": "double",
+                "description": "Preço unitário no momento da compra, em reais (BRL).",
+                "example": 29.9
+              },
+              "quantity": {
+                "type": "integer",
+                "example": 2
+              },
+              "subtotal": {
+                "type": "number",
+                "format": "double",
+                "description": "unitPrice x quantity, em reais (BRL).",
+                "example": 59.8
+              }
+            }
+          },
+          "Purchase": {
+            "type": "object",
+            "required": [
+              "id",
+              "userId",
+              "items",
+              "total",
+              "createdAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "example": 4
+              },
+              "userId": {
+                "type": "integer",
+                "example": 1
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PurchaseItem"
+                }
+              },
+              "total": {
+                "type": "number",
+                "format": "double",
+                "description": "Soma dos subtotais, em reais (BRL).",
+                "example": 78.7
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-02T01:30:00.000Z"
+              }
+            }
+          },
+          "HealthResponse": {
+            "type": "object",
+            "required": [
+              "status",
+              "timestamp",
+              "uptimeSeconds",
+              "version",
+              "environment",
+              "checks"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "error"
+                ],
+                "description": "`ok` somente se todas as verificações passaram."
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-12-02T01:30:00.000Z"
+              },
+              "uptimeSeconds": {
+                "type": "integer",
+                "description": "Tempo desde que o processo foi iniciado.",
+                "example": 125
+              },
+              "version": {
+                "type": "string",
+                "example": "1.0.0"
+              },
+              "environment": {
+                "type": "string",
+                "example": "development"
+              },
+              "checks": {
+                "type": "object",
+                "required": [
+                  "database"
+                ],
+                "properties": {
+                  "database": {
+                    "type": "object",
+                    "required": [
+                      "status"
+                    ],
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "up",
+                          "down"
+                        ],
+                        "example": "up"
+                      },
+                      "responseTimeMs": {
+                        "type": "number",
+                        "description": "Tempo de resposta do banco (presente quando `status` é `up`).",
+                        "example": 0.05
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "ErrorResponse": {
+            "type": "object",
+            "required": [
+              "error"
+            ],
+            "properties": {
+              "error": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "message",
+                  "requestId"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "description": "Código estável do erro. Use-o (em vez da mensagem) para tratar erros no cliente.",
+                    "example": "VALIDATION_ERROR"
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Mensagem legível, em português.",
+                    "example": "Dados da requisição inválidos"
+                  },
+                  "details": {
+                    "type": "array",
+                    "description": "Informações adicionais, presentes apenas em alguns erros:\ncampos inválidos (`location`, `field`, `message`), produtos sem estoque (`productId`, `productName`, `requested`, `available`)\nou produtos inexistentes (`productId`).\n",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "example": [
+                      {
+                        "location": "body",
+                        "field": "email",
+                        "message": "E-mail inválido"
+                      }
+                    ]
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "description": "Mesmo valor do cabeçalho `X-Request-Id`. Use-o para localizar o evento nos logs.",
+                    "example": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

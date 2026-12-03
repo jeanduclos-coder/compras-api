@@ -1,0 +1,93 @@
+{
+  "id": "T18",
+  "method": "POST",
+  "swaggerPath": "/purchases",
+  "operation": "POST /purchases",
+  "expectedStatus": 422,
+  "scenario": "Compra do produto inexistente 999.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./purchases.post.responses.422",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 9,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/purchases",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    },
+    "body": {
+      "items": [
+        {
+          "productId": 999,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 422,
+    "statusText": "Unprocessable Entity",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "e9d19b41-9ea4-441b-bacc-a6efc347e558",
+    "bodyText": "{\"error\":{\"code\":\"PRODUCT_NOT_FOUND\",\"message\":\"Um ou mais produtos informados não existem\",\"details\":[{\"productId\":999}],\"requestId\":\"e9d19b41-9ea4-441b-bacc-a6efc347e558\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "PRODUCT_NOT_FOUND",
+        "message": "Um ou mais produtos informados não existem",
+        "details": [
+          {
+            "productId": 999
+          }
+        ],
+        "requestId": "e9d19b41-9ea4-441b-bacc-a6efc347e558"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

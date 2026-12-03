@@ -1,0 +1,131 @@
+{
+  "id": "T14",
+  "method": "POST",
+  "swaggerPath": "/purchases",
+  "operation": "POST /purchases",
+  "expectedStatus": 201,
+  "scenario": "Compra válida: 2× produto 1 e 1× produto 3 (exemplo do README).",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "userId",
+      "items",
+      "total",
+      "createdAt"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "userId": {
+        "type": "integer"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "productId",
+            "productName",
+            "unitPrice",
+            "quantity",
+            "subtotal"
+          ],
+          "properties": {
+            "productId": {
+              "type": "integer"
+            },
+            "productName": {
+              "type": "string"
+            },
+            "unitPrice": {
+              "type": "number",
+              "format": "double"
+            },
+            "quantity": {
+              "type": "integer"
+            },
+            "subtotal": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      },
+      "total": {
+        "type": "number",
+        "format": "double"
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./purchases.post.responses.201",
+    "what": "#/components/schemas/Purchase"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 11,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/purchases",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    },
+    "body": {
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 2
+        },
+        {
+          "productId": 3,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "statusText": "Created",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "95481286-a3b0-4570-84a6-7fba46502b10",
+    "bodyText": "{\"id\":4,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":78.7,\"createdAt\":\"2026-12-03T00:54:37.335Z\"}",
+    "bodyJson": {
+      "id": 4,
+      "userId": 1,
+      "items": [
+        {
+          "productId": 1,
+          "productName": "Arroz Branco Tipo 1 5kg",
+          "unitPrice": 29.9,
+          "quantity": 2,
+          "subtotal": 59.8
+        },
+        {
+          "productId": 3,
+          "productName": "Café Torrado e Moído 500g",
+          "unitPrice": 18.9,
+          "quantity": 1,
+          "subtotal": 18.9
+        }
+      ],
+      "total": 78.7,
+      "createdAt": "2026-12-03T00:54:37.335Z"
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

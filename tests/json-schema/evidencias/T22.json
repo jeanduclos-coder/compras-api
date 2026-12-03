@@ -1,0 +1,86 @@
+{
+  "id": "T22",
+  "method": "GET",
+  "swaggerPath": "/purchases/{id}",
+  "operation": "GET /purchases/{id}",
+  "expectedStatus": 400,
+  "scenario": "Consulta com id não numérico (`abc`).",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "#/components/responses/ValidationError",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 4,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/purchases/abc",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    }
+  },
+  "response": {
+    "status": 400,
+    "statusText": "Bad Request",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "eed44702-4932-479e-8c48-86ca1cd01520",
+    "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"params\",\"field\":\"id\",\"message\":\"Deve ser um número inteiro positivo\"}],\"requestId\":\"eed44702-4932-479e-8c48-86ca1cd01520\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Dados da requisição inválidos",
+        "details": [
+          {
+            "location": "params",
+            "field": "id",
+            "message": "Deve ser um número inteiro positivo"
+          }
+        ],
+        "requestId": "eed44702-4932-479e-8c48-86ca1cd01520"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

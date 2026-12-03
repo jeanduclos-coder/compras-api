@@ -1,0 +1,87 @@
+{
+  "id": "T16",
+  "method": "POST",
+  "swaggerPath": "/purchases",
+  "operation": "POST /purchases",
+  "expectedStatus": 401,
+  "scenario": "Compra com corpo válido, porém sem token.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "#/components/responses/Unauthorized",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 4,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/purchases",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 401,
+    "statusText": "Unauthorized",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "a3d58c51-04e7-47d2-82b7-e910dba24b86",
+    "bodyText": "{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"a3d58c51-04e7-47d2-82b7-e910dba24b86\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "TOKEN_MISSING",
+        "message": "Token de autenticação não informado",
+        "requestId": "a3d58c51-04e7-47d2-82b7-e910dba24b86"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

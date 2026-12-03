@@ -1,0 +1,83 @@
+{
+  "id": "T07",
+  "method": "POST",
+  "swaggerPath": "/auth/login",
+  "operation": "POST /auth/login",
+  "expectedStatus": 401,
+  "scenario": "Login com senha incorreta para a Ana.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./auth/login.post.responses.401",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 246,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "email": "ana.souza@example.com",
+      "password": "SenhaErrada@999"
+    }
+  },
+  "response": {
+    "status": 401,
+    "statusText": "Unauthorized",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "adc3703b-e0c5-4fc6-a100-01ca4dfb4ddf",
+    "bodyText": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"E-mail ou senha inválidos\",\"requestId\":\"adc3703b-e0c5-4fc6-a100-01ca4dfb4ddf\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "INVALID_CREDENTIALS",
+        "message": "E-mail ou senha inválidos",
+        "requestId": "adc3703b-e0c5-4fc6-a100-01ca4dfb4ddf"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

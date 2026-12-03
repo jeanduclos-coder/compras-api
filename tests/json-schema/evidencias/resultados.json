@@ -1,0 +1,3681 @@
+{
+  "meta": {
+    "startedAt": "2026-12-02T21:54:36-03:00",
+    "finishedAt": "2026-12-02T21:54:37-03:00",
+    "baseUrl": "http://localhost:3000",
+    "node": "v22.22.0",
+    "ajv": "8.20.0"
+  },
+  "results": [
+    {
+      "id": "T01",
+      "method": "GET",
+      "swaggerPath": "/health",
+      "operation": "GET /health",
+      "expectedStatus": 200,
+      "scenario": "API saudável (todas as verificações passam).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "timestamp",
+          "uptimeSeconds",
+          "version",
+          "environment",
+          "checks"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "uptimeSeconds": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "object",
+            "required": [
+              "database"
+            ],
+            "properties": {
+              "database": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "up",
+                      "down"
+                    ]
+                  },
+                  "responseTimeMs": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./health.get.responses.200",
+        "what": "#/components/schemas/HealthResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:36-03:00",
+      "elapsedMs": 85,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/health",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "0442d34e-4ea2-470f-a050-decaee5a23b4",
+        "bodyText": "{\"status\":\"ok\",\"timestamp\":\"2026-12-03T00:54:36.369Z\",\"uptimeSeconds\":5891,\"version\":\"1.0.0\",\"environment\":\"development\",\"checks\":{\"database\":{\"status\":\"up\",\"responseTimeMs\":0.53}}}",
+        "bodyJson": {
+          "status": "ok",
+          "timestamp": "2026-12-03T00:54:36.369Z",
+          "uptimeSeconds": 5891,
+          "version": "1.0.0",
+          "environment": "development",
+          "checks": {
+            "database": {
+              "status": "up",
+              "responseTimeMs": 0.53
+            }
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T02",
+      "method": "POST",
+      "swaggerPath": "/auth/register",
+      "operation": "POST /auth/register",
+      "expectedStatus": 201,
+      "scenario": "Cadastro de usuário novo, com e-mail único gerado na execução.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./auth/register.post.responses.201",
+        "what": "#/components/schemas/User"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:36-03:00",
+      "elapsedMs": 280,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Teste Schema",
+          "email": "teste.schema.20261202215436@example.com",
+          "password": "Senha@123"
+        }
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "bb657fa1-dbb1-40df-89e9-6773da906d3b",
+        "bodyText": "{\"id\":4,\"name\":\"Teste Schema\",\"email\":\"teste.schema.20261202215436@example.com\",\"createdAt\":\"2026-12-03T00:54:36.702Z\"}",
+        "bodyJson": {
+          "id": 4,
+          "name": "Teste Schema",
+          "email": "teste.schema.20261202215436@example.com",
+          "createdAt": "2026-12-03T00:54:36.702Z"
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T03",
+      "method": "POST",
+      "swaggerPath": "/auth/register",
+      "operation": "POST /auth/register",
+      "expectedStatus": 400,
+      "scenario": "Cadastro com campos inválidos (nome curto, e-mail malformado, senha curta).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/ValidationError",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:36-03:00",
+      "elapsedMs": 12,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "A",
+          "email": "email-invalido",
+          "password": "123"
+        }
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "1a1490f7-7e83-447e-be98-0e186a602497",
+        "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"body\",\"field\":\"name\",\"message\":\"Deve ter pelo menos 2 caracteres\"},{\"location\":\"body\",\"field\":\"email\",\"message\":\"E-mail inválido\"},{\"location\":\"body\",\"field\":\"password\",\"message\":\"Deve ter pelo menos 8 caracteres\"},{\"location\":\"body\",\"field\":\"password\",\"message\":\"Deve conter pelo menos uma letra\"}],\"requestId\":\"1a1490f7-7e83-447e-be98-0e186a602497\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "Dados da requisição inválidos",
+            "details": [
+              {
+                "location": "body",
+                "field": "name",
+                "message": "Deve ter pelo menos 2 caracteres"
+              },
+              {
+                "location": "body",
+                "field": "email",
+                "message": "E-mail inválido"
+              },
+              {
+                "location": "body",
+                "field": "password",
+                "message": "Deve ter pelo menos 8 caracteres"
+              },
+              {
+                "location": "body",
+                "field": "password",
+                "message": "Deve conter pelo menos uma letra"
+              }
+            ],
+            "requestId": "1a1490f7-7e83-447e-be98-0e186a602497"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T04",
+      "method": "POST",
+      "swaggerPath": "/auth/register",
+      "operation": "POST /auth/register",
+      "expectedStatus": 409,
+      "scenario": "Cadastro com e-mail já existente (usuário Ana, da base).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./auth/register.post.responses.409",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:36-03:00",
+      "elapsedMs": 11,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/auth/register",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Ana Souza",
+          "email": "ana.souza@example.com",
+          "password": "Senha@123"
+        }
+      },
+      "response": {
+        "status": 409,
+        "statusText": "Conflict",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "d707802d-5815-492b-8072-edb120e4159b",
+        "bodyText": "{\"error\":{\"code\":\"EMAIL_ALREADY_REGISTERED\",\"message\":\"E-mail já cadastrado\",\"requestId\":\"d707802d-5815-492b-8072-edb120e4159b\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "EMAIL_ALREADY_REGISTERED",
+            "message": "E-mail já cadastrado",
+            "requestId": "d707802d-5815-492b-8072-edb120e4159b"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T05",
+      "method": "POST",
+      "swaggerPath": "/auth/login",
+      "operation": "POST /auth/login",
+      "expectedStatus": 200,
+      "scenario": "Login válido da Ana. O `accessToken` recebido é reutilizado nos testes autenticados.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "accessToken",
+          "tokenType",
+          "expiresIn",
+          "user"
+        ],
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expiresIn": {
+            "type": "integer"
+          },
+          "user": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "email",
+              "createdAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "format": "email"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./auth/login.post.responses.200",
+        "what": "#/components/schemas/LoginResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:36-03:00",
+      "elapsedMs": 249,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "ana.souza@example.com",
+          "password": "Senha@123"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "cd7675f5-acd7-403d-b569-54e1c875e8d3",
+        "bodyText": "{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NjI1OTI3NiwiZXhwIjoxNzk2MjYyODc2LCJzdWIiOiIxIn0.<assinatura-omitida>\",\"tokenType\":\"Bearer\",\"expiresIn\":3600,\"user\":{\"id\":1,\"name\":\"Ana Souza\",\"email\":\"ana.souza@example.com\",\"createdAt\":\"2026-12-02T23:16:37.747Z\"}}",
+        "bodyJson": {
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NjI1OTI3NiwiZXhwIjoxNzk2MjYyODc2LCJzdWIiOiIxIn0.<assinatura-omitida>",
+          "tokenType": "Bearer",
+          "expiresIn": 3600,
+          "user": {
+            "id": 1,
+            "name": "Ana Souza",
+            "email": "ana.souza@example.com",
+            "createdAt": "2026-12-02T23:16:37.747Z"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T06",
+      "method": "POST",
+      "swaggerPath": "/auth/login",
+      "operation": "POST /auth/login",
+      "expectedStatus": 400,
+      "scenario": "Login com e-mail malformado e sem senha.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/ValidationError",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:36-03:00",
+      "elapsedMs": 7,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "email-invalido"
+        }
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "c90a1e4c-6d8d-4268-9ad5-af01994d78c5",
+        "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"body\",\"field\":\"email\",\"message\":\"E-mail inválido\"},{\"location\":\"body\",\"field\":\"password\",\"message\":\"Campo obrigatório\"}],\"requestId\":\"c90a1e4c-6d8d-4268-9ad5-af01994d78c5\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "Dados da requisição inválidos",
+            "details": [
+              {
+                "location": "body",
+                "field": "email",
+                "message": "E-mail inválido"
+              },
+              {
+                "location": "body",
+                "field": "password",
+                "message": "Campo obrigatório"
+              }
+            ],
+            "requestId": "c90a1e4c-6d8d-4268-9ad5-af01994d78c5"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T07",
+      "method": "POST",
+      "swaggerPath": "/auth/login",
+      "operation": "POST /auth/login",
+      "expectedStatus": 401,
+      "scenario": "Login com senha incorreta para a Ana.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./auth/login.post.responses.401",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 246,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/auth/login",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "ana.souza@example.com",
+          "password": "SenhaErrada@999"
+        }
+      },
+      "response": {
+        "status": 401,
+        "statusText": "Unauthorized",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "adc3703b-e0c5-4fc6-a100-01ca4dfb4ddf",
+        "bodyText": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"E-mail ou senha inválidos\",\"requestId\":\"adc3703b-e0c5-4fc6-a100-01ca4dfb4ddf\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "INVALID_CREDENTIALS",
+            "message": "E-mail ou senha inválidos",
+            "requestId": "adc3703b-e0c5-4fc6-a100-01ca4dfb4ddf"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T08",
+      "method": "GET",
+      "swaggerPath": "/products",
+      "operation": "GET /products",
+      "expectedStatus": 200,
+      "scenario": "Lista de produtos do catálogo.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "description",
+            "price",
+            "stock",
+            "createdAt"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string",
+              "nullable": true
+            },
+            "price": {
+              "type": "number",
+              "format": "double"
+            },
+            "stock": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./products.get.responses.200",
+        "what": "array de #/components/schemas/Product"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 6,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "1615cf19-ac71-4903-84f1-0d8686749150",
+        "bodyText": "[{\"id\":1,\"name\":\"Arroz Branco Tipo 1 5kg\",\"description\":\"Pacote de arroz branco tipo 1 com 5kg.\",\"price\":29.9,\"stock\":98,\"createdAt\":\"2026-12-02T23:16:38.166Z\"},{\"id\":2,\"name\":\"Feijão Carioca 1kg\",\"description\":\"Feijão carioca tipo 1, pacote de 1kg.\",\"price\":8.49,\"stock\":147,\"createdAt\":\"2026-12-02T23:16:38.166Z\"},{\"id\":3,\"name\":\"Café Torrado e Moído 500g\",\"description\":\"Café torrado e moído, embalagem a vácuo de 500g.\",\"price\":18.9,\"stock\":79,\"createdAt\":\"2026-12-02T23:16:38.167Z\"},{\"id\":4,\"name\":\"Leite Integral 1L\",\"description\":\"Leite UHT integral, caixa de 1 litro.\",\"price\":5.29,\"stock\":194,\"createdAt\":\"2026-12-02T23:16:38.167Z\"},{\"id\":5,\"name\":\"Açúcar Refinado 1kg\",\"description\":\"Açúcar refinado, pacote de 1kg.\",\"price\":4.99,\"stock\":120,\"createdAt\":\"2026-12-02T23:16:38.168Z\"},{\"id\":6,\"name\":\"Óleo de Soja 900ml\",\"description\":\"Óleo de soja refinado, garrafa de 900ml.\",\"price\":7.79,\"stock\":90,\"createdAt\":\"2026-12-02T23:16:38.168Z\"},{\"id\":7,\"name\":\"Macarrão Espaguete 500g\",\"description\":\"Macarrão espaguete de sêmola, pacote de 500g.\",\"price\":4.59,\"stock\":138,\"createdAt\":\"2026-12-02T23:16:38.168Z\"},{\"id\":8,\"name\":\"Detergente Líquido 500ml\",\"description\":\"Detergente líquido neutro, frasco de 500ml.\",\"price\":2.89,\"stock\":179,\"createdAt\":\"2026-12-02T23:16:38.169Z\"},{\"id\":9,\"name\":\"Papel Higiênico 12 rolos\",\"description\":\"Papel higiênico folha dupla, pacote com 12 rolos.\",\"price\":21.9,\"stock\":58,\"createdAt\":\"2026-12-02T23:16:38.169Z\"},{\"id\":10,\"name\":\"Azeite Extra Virgem 500ml\",\"description\":\"Azeite de oliva extra virgem, garrafa de 500ml.\",\"price\":39.9,\"stock\":5,\"createdAt\":\"2026-12-02T23:16:38.170Z\"},{\"id\":11,\"name\":\"Chocolate Edição Limitada 300g\",\"description\":\"Chocolate ao leite, edição limitada de 300g.\",\"price\":24.9,\"stock\":0,\"createdAt\":\"2026-12-02T23:16:38.170Z\"}]",
+        "bodyJson": [
+          {
+            "id": 1,
+            "name": "Arroz Branco Tipo 1 5kg",
+            "description": "Pacote de arroz branco tipo 1 com 5kg.",
+            "price": 29.9,
+            "stock": 98,
+            "createdAt": "2026-12-02T23:16:38.166Z"
+          },
+          {
+            "id": 2,
+            "name": "Feijão Carioca 1kg",
+            "description": "Feijão carioca tipo 1, pacote de 1kg.",
+            "price": 8.49,
+            "stock": 147,
+            "createdAt": "2026-12-02T23:16:38.166Z"
+          },
+          {
+            "id": 3,
+            "name": "Café Torrado e Moído 500g",
+            "description": "Café torrado e moído, embalagem a vácuo de 500g.",
+            "price": 18.9,
+            "stock": 79,
+            "createdAt": "2026-12-02T23:16:38.167Z"
+          },
+          {
+            "id": 4,
+            "name": "Leite Integral 1L",
+            "description": "Leite UHT integral, caixa de 1 litro.",
+            "price": 5.29,
+            "stock": 194,
+            "createdAt": "2026-12-02T23:16:38.167Z"
+          },
+          {
+            "id": 5,
+            "name": "Açúcar Refinado 1kg",
+            "description": "Açúcar refinado, pacote de 1kg.",
+            "price": 4.99,
+            "stock": 120,
+            "createdAt": "2026-12-02T23:16:38.168Z"
+          },
+          {
+            "id": 6,
+            "name": "Óleo de Soja 900ml",
+            "description": "Óleo de soja refinado, garrafa de 900ml.",
+            "price": 7.79,
+            "stock": 90,
+            "createdAt": "2026-12-02T23:16:38.168Z"
+          },
+          {
+            "id": 7,
+            "name": "Macarrão Espaguete 500g",
+            "description": "Macarrão espaguete de sêmola, pacote de 500g.",
+            "price": 4.59,
+            "stock": 138,
+            "createdAt": "2026-12-02T23:16:38.168Z"
+          },
+          {
+            "id": 8,
+            "name": "Detergente Líquido 500ml",
+            "description": "Detergente líquido neutro, frasco de 500ml.",
+            "price": 2.89,
+            "stock": 179,
+            "createdAt": "2026-12-02T23:16:38.169Z"
+          },
+          {
+            "id": 9,
+            "name": "Papel Higiênico 12 rolos",
+            "description": "Papel higiênico folha dupla, pacote com 12 rolos.",
+            "price": 21.9,
+            "stock": 58,
+            "createdAt": "2026-12-02T23:16:38.169Z"
+          },
+          {
+            "id": 10,
+            "name": "Azeite Extra Virgem 500ml",
+            "description": "Azeite de oliva extra virgem, garrafa de 500ml.",
+            "price": 39.9,
+            "stock": 5,
+            "createdAt": "2026-12-02T23:16:38.170Z"
+          },
+          {
+            "id": 11,
+            "name": "Chocolate Edição Limitada 300g",
+            "description": "Chocolate ao leite, edição limitada de 300g.",
+            "price": 24.9,
+            "stock": 0,
+            "createdAt": "2026-12-02T23:16:38.170Z"
+          }
+        ]
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T09",
+      "method": "GET",
+      "swaggerPath": "/products",
+      "operation": "GET /products",
+      "expectedStatus": 401,
+      "scenario": "Lista de produtos sem o cabeçalho `Authorization`.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/Unauthorized",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 6,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 401,
+        "statusText": "Unauthorized",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "4793ae7e-0949-4c76-b563-25cbe65fb1a8",
+        "bodyText": "{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"4793ae7e-0949-4c76-b563-25cbe65fb1a8\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "TOKEN_MISSING",
+            "message": "Token de autenticação não informado",
+            "requestId": "4793ae7e-0949-4c76-b563-25cbe65fb1a8"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T10",
+      "method": "GET",
+      "swaggerPath": "/products/{id}",
+      "operation": "GET /products/{id}",
+      "expectedStatus": 200,
+      "scenario": "Consulta do produto 1 (Arroz Branco Tipo 1 5kg).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "stock",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./products/{id}.get.responses.200",
+        "what": "#/components/schemas/Product"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 7,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/1",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "54837aca-49d1-4cd8-bfff-d8dc25698848",
+        "bodyText": "{\"id\":1,\"name\":\"Arroz Branco Tipo 1 5kg\",\"description\":\"Pacote de arroz branco tipo 1 com 5kg.\",\"price\":29.9,\"stock\":98,\"createdAt\":\"2026-12-02T23:16:38.166Z\"}",
+        "bodyJson": {
+          "id": 1,
+          "name": "Arroz Branco Tipo 1 5kg",
+          "description": "Pacote de arroz branco tipo 1 com 5kg.",
+          "price": 29.9,
+          "stock": 98,
+          "createdAt": "2026-12-02T23:16:38.166Z"
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T11",
+      "method": "GET",
+      "swaggerPath": "/products/{id}",
+      "operation": "GET /products/{id}",
+      "expectedStatus": 400,
+      "scenario": "Consulta com id não numérico (`abc`).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/ValidationError",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 4,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/abc",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        }
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "60c6a170-4e89-4437-86d7-64d98fc7d7ed",
+        "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"params\",\"field\":\"id\",\"message\":\"Deve ser um número inteiro positivo\"}],\"requestId\":\"60c6a170-4e89-4437-86d7-64d98fc7d7ed\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "Dados da requisição inválidos",
+            "details": [
+              {
+                "location": "params",
+                "field": "id",
+                "message": "Deve ser um número inteiro positivo"
+              }
+            ],
+            "requestId": "60c6a170-4e89-4437-86d7-64d98fc7d7ed"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T12",
+      "method": "GET",
+      "swaggerPath": "/products/{id}",
+      "operation": "GET /products/{id}",
+      "expectedStatus": 401,
+      "scenario": "Consulta do produto 1 sem token.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/Unauthorized",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 3,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/1",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 401,
+        "statusText": "Unauthorized",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "b5291697-4fc9-40ee-84f9-090bc8353db0",
+        "bodyText": "{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"b5291697-4fc9-40ee-84f9-090bc8353db0\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "TOKEN_MISSING",
+            "message": "Token de autenticação não informado",
+            "requestId": "b5291697-4fc9-40ee-84f9-090bc8353db0"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T13",
+      "method": "GET",
+      "swaggerPath": "/products/{id}",
+      "operation": "GET /products/{id}",
+      "expectedStatus": 404,
+      "scenario": "Consulta de produto inexistente (id 999).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./products/{id}.get.responses.404",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 17,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/products/999",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        }
+      },
+      "response": {
+        "status": 404,
+        "statusText": "Not Found",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "1bfc17de-87ed-4203-a561-19536a6b62ea",
+        "bodyText": "{\"error\":{\"code\":\"PRODUCT_NOT_FOUND\",\"message\":\"Produto não encontrado\",\"requestId\":\"1bfc17de-87ed-4203-a561-19536a6b62ea\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "PRODUCT_NOT_FOUND",
+            "message": "Produto não encontrado",
+            "requestId": "1bfc17de-87ed-4203-a561-19536a6b62ea"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T14",
+      "method": "POST",
+      "swaggerPath": "/purchases",
+      "operation": "POST /purchases",
+      "expectedStatus": 201,
+      "scenario": "Compra válida: 2× produto 1 e 1× produto 3 (exemplo do README).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "userId",
+          "items",
+          "total",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "productId",
+                "productName",
+                "unitPrice",
+                "quantity",
+                "subtotal"
+              ],
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "productName": {
+                  "type": "string"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./purchases.post.responses.201",
+        "what": "#/components/schemas/Purchase"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 11,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 2
+            },
+            {
+              "productId": 3,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "95481286-a3b0-4570-84a6-7fba46502b10",
+        "bodyText": "{\"id\":4,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":78.7,\"createdAt\":\"2026-12-03T00:54:37.335Z\"}",
+        "bodyJson": {
+          "id": 4,
+          "userId": 1,
+          "items": [
+            {
+              "productId": 1,
+              "productName": "Arroz Branco Tipo 1 5kg",
+              "unitPrice": 29.9,
+              "quantity": 2,
+              "subtotal": 59.8
+            },
+            {
+              "productId": 3,
+              "productName": "Café Torrado e Moído 500g",
+              "unitPrice": 18.9,
+              "quantity": 1,
+              "subtotal": 18.9
+            }
+          ],
+          "total": 78.7,
+          "createdAt": "2026-12-03T00:54:37.335Z"
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T15",
+      "method": "POST",
+      "swaggerPath": "/purchases",
+      "operation": "POST /purchases",
+      "expectedStatus": 400,
+      "scenario": "Compra com corpo sem o campo obrigatório `items`.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/ValidationError",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 11,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        },
+        "body": {}
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "b2cee42d-85bc-40a3-8de4-334d55969879",
+        "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"body\",\"field\":\"items\",\"message\":\"Campo obrigatório\"}],\"requestId\":\"b2cee42d-85bc-40a3-8de4-334d55969879\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "Dados da requisição inválidos",
+            "details": [
+              {
+                "location": "body",
+                "field": "items",
+                "message": "Campo obrigatório"
+              }
+            ],
+            "requestId": "b2cee42d-85bc-40a3-8de4-334d55969879"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T16",
+      "method": "POST",
+      "swaggerPath": "/purchases",
+      "operation": "POST /purchases",
+      "expectedStatus": 401,
+      "scenario": "Compra com corpo válido, porém sem token.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/Unauthorized",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 4,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 1,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 401,
+        "statusText": "Unauthorized",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "a3d58c51-04e7-47d2-82b7-e910dba24b86",
+        "bodyText": "{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"a3d58c51-04e7-47d2-82b7-e910dba24b86\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "TOKEN_MISSING",
+            "message": "Token de autenticação não informado",
+            "requestId": "a3d58c51-04e7-47d2-82b7-e910dba24b86"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T17",
+      "method": "POST",
+      "swaggerPath": "/purchases",
+      "operation": "POST /purchases",
+      "expectedStatus": 409,
+      "scenario": "Compra de 6× Azeite (produto 10, estoque 5): estoque insuficiente.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./purchases.post.responses.409",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 24,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 10,
+              "quantity": 6
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 409,
+        "statusText": "Conflict",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "e6c05c78-e02b-48e1-833f-069c0b7644c7",
+        "bodyText": "{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"Estoque insuficiente para um ou mais produtos\",\"details\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"requested\":6,\"available\":5}],\"requestId\":\"e6c05c78-e02b-48e1-833f-069c0b7644c7\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "INSUFFICIENT_STOCK",
+            "message": "Estoque insuficiente para um ou mais produtos",
+            "details": [
+              {
+                "productId": 10,
+                "productName": "Azeite Extra Virgem 500ml",
+                "requested": 6,
+                "available": 5
+              }
+            ],
+            "requestId": "e6c05c78-e02b-48e1-833f-069c0b7644c7"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T18",
+      "method": "POST",
+      "swaggerPath": "/purchases",
+      "operation": "POST /purchases",
+      "expectedStatus": 422,
+      "scenario": "Compra do produto inexistente 999.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./purchases.post.responses.422",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 9,
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        },
+        "body": {
+          "items": [
+            {
+              "productId": 999,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 422,
+        "statusText": "Unprocessable Entity",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "e9d19b41-9ea4-441b-bacc-a6efc347e558",
+        "bodyText": "{\"error\":{\"code\":\"PRODUCT_NOT_FOUND\",\"message\":\"Um ou mais produtos informados não existem\",\"details\":[{\"productId\":999}],\"requestId\":\"e9d19b41-9ea4-441b-bacc-a6efc347e558\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "PRODUCT_NOT_FOUND",
+            "message": "Um ou mais produtos informados não existem",
+            "details": [
+              {
+                "productId": 999
+              }
+            ],
+            "requestId": "e9d19b41-9ea4-441b-bacc-a6efc347e558"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T19",
+      "method": "GET",
+      "swaggerPath": "/purchases",
+      "operation": "GET /purchases",
+      "expectedStatus": 200,
+      "scenario": "Lista das compras da Ana (compras 1 e 3 da base, mais a criada no T14).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "userId",
+            "items",
+            "total",
+            "createdAt"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "userId": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "productId",
+                  "productName",
+                  "unitPrice",
+                  "quantity",
+                  "subtotal"
+                ],
+                "properties": {
+                  "productId": {
+                    "type": "integer"
+                  },
+                  "productName": {
+                    "type": "string"
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "subtotal": {
+                    "type": "number",
+                    "format": "double"
+                  }
+                }
+              }
+            },
+            "total": {
+              "type": "number",
+              "format": "double"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./purchases.get.responses.200",
+        "what": "array de #/components/schemas/Purchase"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 10,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "48cc4820-c513-4ec7-b13d-15831296af5c",
+        "bodyText": "[{\"id\":4,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":78.7,\"createdAt\":\"2026-12-03T00:54:37.335Z\"},{\"id\":3,\"userId\":1,\"items\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"unitPrice\":39.9,\"quantity\":1,\"subtotal\":39.9},{\"productId\":9,\"productName\":\"Papel Higiênico 12 rolos\",\"unitPrice\":21.9,\"quantity\":2,\"subtotal\":43.8}],\"total\":83.7,\"createdAt\":\"2026-12-02T23:16:38.202Z\"},{\"id\":1,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":2,\"productName\":\"Feijão Carioca 1kg\",\"unitPrice\":8.49,\"quantity\":3,\"subtotal\":25.47},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":104.17,\"createdAt\":\"2026-12-02T23:16:38.176Z\"}]",
+        "bodyJson": [
+          {
+            "id": 4,
+            "userId": 1,
+            "items": [
+              {
+                "productId": 1,
+                "productName": "Arroz Branco Tipo 1 5kg",
+                "unitPrice": 29.9,
+                "quantity": 2,
+                "subtotal": 59.8
+              },
+              {
+                "productId": 3,
+                "productName": "Café Torrado e Moído 500g",
+                "unitPrice": 18.9,
+                "quantity": 1,
+                "subtotal": 18.9
+              }
+            ],
+            "total": 78.7,
+            "createdAt": "2026-12-03T00:54:37.335Z"
+          },
+          {
+            "id": 3,
+            "userId": 1,
+            "items": [
+              {
+                "productId": 10,
+                "productName": "Azeite Extra Virgem 500ml",
+                "unitPrice": 39.9,
+                "quantity": 1,
+                "subtotal": 39.9
+              },
+              {
+                "productId": 9,
+                "productName": "Papel Higiênico 12 rolos",
+                "unitPrice": 21.9,
+                "quantity": 2,
+                "subtotal": 43.8
+              }
+            ],
+            "total": 83.7,
+            "createdAt": "2026-12-02T23:16:38.202Z"
+          },
+          {
+            "id": 1,
+            "userId": 1,
+            "items": [
+              {
+                "productId": 1,
+                "productName": "Arroz Branco Tipo 1 5kg",
+                "unitPrice": 29.9,
+                "quantity": 2,
+                "subtotal": 59.8
+              },
+              {
+                "productId": 2,
+                "productName": "Feijão Carioca 1kg",
+                "unitPrice": 8.49,
+                "quantity": 3,
+                "subtotal": 25.47
+              },
+              {
+                "productId": 3,
+                "productName": "Café Torrado e Moído 500g",
+                "unitPrice": 18.9,
+                "quantity": 1,
+                "subtotal": 18.9
+              }
+            ],
+            "total": 104.17,
+            "createdAt": "2026-12-02T23:16:38.176Z"
+          }
+        ]
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T20",
+      "method": "GET",
+      "swaggerPath": "/purchases",
+      "operation": "GET /purchases",
+      "expectedStatus": 401,
+      "scenario": "Lista de compras sem token.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/Unauthorized",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 12,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 401,
+        "statusText": "Unauthorized",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "dea22665-654a-483b-bc5f-27e7ad1c4835",
+        "bodyText": "{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"dea22665-654a-483b-bc5f-27e7ad1c4835\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "TOKEN_MISSING",
+            "message": "Token de autenticação não informado",
+            "requestId": "dea22665-654a-483b-bc5f-27e7ad1c4835"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T21",
+      "method": "GET",
+      "swaggerPath": "/purchases/{id}",
+      "operation": "GET /purchases/{id}",
+      "expectedStatus": 200,
+      "scenario": "Consulta da compra 1, que pertence à Ana.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "userId",
+          "items",
+          "total",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "userId": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "productId",
+                "productName",
+                "unitPrice",
+                "quantity",
+                "subtotal"
+              ],
+              "properties": {
+                "productId": {
+                  "type": "integer"
+                },
+                "productName": {
+                  "type": "string"
+                },
+                "unitPrice": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "subtotal": {
+                  "type": "number",
+                  "format": "double"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./purchases/{id}.get.responses.200",
+        "what": "#/components/schemas/Purchase"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 10,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases/1",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "4169a13d-2fdd-4111-b4e2-c3787e622f9e",
+        "bodyText": "{\"id\":1,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":2,\"productName\":\"Feijão Carioca 1kg\",\"unitPrice\":8.49,\"quantity\":3,\"subtotal\":25.47},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":104.17,\"createdAt\":\"2026-12-02T23:16:38.176Z\"}",
+        "bodyJson": {
+          "id": 1,
+          "userId": 1,
+          "items": [
+            {
+              "productId": 1,
+              "productName": "Arroz Branco Tipo 1 5kg",
+              "unitPrice": 29.9,
+              "quantity": 2,
+              "subtotal": 59.8
+            },
+            {
+              "productId": 2,
+              "productName": "Feijão Carioca 1kg",
+              "unitPrice": 8.49,
+              "quantity": 3,
+              "subtotal": 25.47
+            },
+            {
+              "productId": 3,
+              "productName": "Café Torrado e Moído 500g",
+              "unitPrice": 18.9,
+              "quantity": 1,
+              "subtotal": 18.9
+            }
+          ],
+          "total": 104.17,
+          "createdAt": "2026-12-02T23:16:38.176Z"
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T22",
+      "method": "GET",
+      "swaggerPath": "/purchases/{id}",
+      "operation": "GET /purchases/{id}",
+      "expectedStatus": 400,
+      "scenario": "Consulta com id não numérico (`abc`).",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/ValidationError",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 4,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases/abc",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        }
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "eed44702-4932-479e-8c48-86ca1cd01520",
+        "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"params\",\"field\":\"id\",\"message\":\"Deve ser um número inteiro positivo\"}],\"requestId\":\"eed44702-4932-479e-8c48-86ca1cd01520\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "Dados da requisição inválidos",
+            "details": [
+              {
+                "location": "params",
+                "field": "id",
+                "message": "Deve ser um número inteiro positivo"
+              }
+            ],
+            "requestId": "eed44702-4932-479e-8c48-86ca1cd01520"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T23",
+      "method": "GET",
+      "swaggerPath": "/purchases/{id}",
+      "operation": "GET /purchases/{id}",
+      "expectedStatus": 401,
+      "scenario": "Consulta da compra 1 sem token.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "#/components/responses/Unauthorized",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 4,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases/1",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 401,
+        "statusText": "Unauthorized",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "a9997e8f-35fa-4184-be12-c9054389b28b",
+        "bodyText": "{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"a9997e8f-35fa-4184-be12-c9054389b28b\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "TOKEN_MISSING",
+            "message": "Token de autenticação não informado",
+            "requestId": "a9997e8f-35fa-4184-be12-c9054389b28b"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T24",
+      "method": "GET",
+      "swaggerPath": "/purchases/{id}",
+      "operation": "GET /purchases/{id}",
+      "expectedStatus": 404,
+      "scenario": "Ana consulta a compra 2, que pertence ao Bruno.",
+      "maxBodyLines": null,
+      "schema": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "requestId"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "schemaOrigin": {
+        "where": "paths./purchases/{id}.get.responses.404",
+        "what": "#/components/schemas/ErrorResponse"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 4,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/purchases/2",
+        "headers": {
+          "Accept": "application/json",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+        }
+      },
+      "response": {
+        "status": 404,
+        "statusText": "Not Found",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "2d76830a-c654-4cdd-be72-e2f8dafdda2f",
+        "bodyText": "{\"error\":{\"code\":\"PURCHASE_NOT_FOUND\",\"message\":\"Compra não encontrada\",\"requestId\":\"2d76830a-c654-4cdd-be72-e2f8dafdda2f\"}}",
+        "bodyJson": {
+          "error": {
+            "code": "PURCHASE_NOT_FOUND",
+            "message": "Compra não encontrada",
+            "requestId": "2d76830a-c654-4cdd-be72-e2f8dafdda2f"
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    },
+    {
+      "id": "T25",
+      "method": "GET",
+      "swaggerPath": "/docs.json",
+      "operation": "GET /docs.json",
+      "expectedStatus": 200,
+      "scenario": "Contrato OpenAPI em JSON.",
+      "maxBodyLines": 40,
+      "schema": {
+        "type": "object"
+      },
+      "schemaOrigin": {
+        "where": "paths./docs.json.get.responses.200",
+        "what": "schema inline {\"type\":\"object\"}"
+      },
+      "findings": [],
+      "notes": [],
+      "startedAt": "2026-12-02T21:54:37-03:00",
+      "elapsedMs": 4,
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/docs.json",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "contentType": "application/json; charset=utf-8",
+        "requestId": "8f100ccf-ddad-439b-9e6f-2b625822f5b7",
+        "bodyText": "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"API de Compras\",\"version\":\"1.0.0\",\"description\":\"API REST para **controle de compras**: cadastro e login de usuários, consulta de produtos e realização de compras.\\n\\n## Como usar (passo a passo)\\n1. Cadastre um usuário em `POST /auth/register` ou use um dos usuários de teste (veja o README).\\n2. Faça login em `POST /auth/login` e copie o valor de `accessToken`.\\n3. Clique em **Authorize** (cadeado), cole o token (sem o prefixo `Bearer`) e confirme.\\n4. Consulte os produtos e realize compras com `POST /purchases`.\\n\\n## Autenticação\\nAs rotas de produtos e compras exigem o cabeçalho `Authorization: Bearer <accessToken>` (token JWT).\\nO token expira após o tempo informado em `expiresIn` (segundos) no login.\\n\\n## Convenções\\n- Valores monetários em reais (BRL), com duas casas decimais.\\n- Datas no formato ISO 8601, em UTC.\\n- Toda resposta traz o cabeçalho `X-Request-Id`. Você também pode enviá-lo na requisição para rastrear a chamada nos logs.\\n- Erros seguem sempre o formato `{ \\\"error\\\": { \\\"code\\\", \\\"message\\\", \\\"details\\\", \\\"requestId\\\" } }`. Use `code` (estável) em vez de `message` para tratar erros.\\n- O banco de dados é em memória: tudo volta ao estado inicial (dados de teste) quando a API reinicia.\\n\\n## Códigos de erro\\n| Código | HTTP | Quando ocorre |\\n|---|---|---|\\n| `VALIDATION_ERROR` | 400 | Parâmetros ou corpo com campos inválidos (veja `details`) |\\n| `INVALID_JSON` | 400 | O corpo da requisição não é um JSON válido |\\n| `TOKEN_MISSING` | 401 | Cabeçalho `Authorization` não informado |\\n| `INVALID_TOKEN` | 401 | Token malformado, com assinatura inválida ou de usuário inexistente |\\n| `TOKEN_EXPIRED` | 401 | Token expirado: faça login novamente |\\n| `INVALID_CREDENTIALS` | 401 | E-mail ou senha incorretos no login |\\n| `PRODUCT_NOT_FOUND` | 404 / 422 | Produto inexistente (404 na consulta; 422 dentro de uma compra) |\\n| `PURCHASE_NOT_FOUND` | 404 | Compra inexistente ou de outro usuário |\\n| `ROUTE_NOT_FOUND` | 404 | Rota ou verbo inexistente |\\n| `EMAIL_ALREADY_REGISTERED` | 409 | E-mail já cadastrado |\\n| `INSUFFICIENT_STOCK` | 409 | Estoque insuficiente para algum item da compra |\\n| `PAYLOAD_TOO_LARGE` | 413 | Corpo da requisição maior que 100 KB |\\n| `INTERNAL_ERROR` | 500 | Falha inesperada: informe o `requestId` para investigar nos logs |\\n\"},\"servers\":[{\"url\":\"/\",\"description\":\"Servidor atual\"}],\"tags\":[{\"name\":\"Saúde\",\"description\":\"Verificação de disponibilidade da API.\"},{\"name\":\"Autenticação\",\"description\":\"Cadastro e login de usuários.\"},{\"name\":\"Produtos\",\"description\":\"Catálogo de produtos (somente leitura).\"},{\"name\":\"Compras\",\"description\":\"Realização e consulta das compras do usuário autenticado.\"},{\"name\":\"Documentação\",\"description\":\"Contrato OpenAPI desta API.\"}],\"security\":[{\"bearerAuth\":[]}],\"paths\":{\"/health\":{\"get\":{\"tags\":[\"Saúde\"],\"summary\":\"Verifica se a API está de pé e saudável\",\"description\":\"Retorna `200` quando todas as verificações passam e `503` quando alguma falha (por exemplo, banco de dados indisponível).\\nNão exige autenticação.\\n\",\"operationId\":\"getHealth\",\"security\":[],\"responses\":{\"200\":{\"description\":\"API saudável.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/HealthResponse\"},\"example\":{\"status\":\"ok\",\"timestamp\":\"2026-12-02T01:30:00.000Z\",\"uptimeSeconds\":125,\"version\":\"1.0.0\",\"environment\":\"development\",\"checks\":{\"database\":{\"status\":\"up\",\"responseTimeMs\":0.05}}}}}},\"503\":{\"description\":\"API de pé, porém com alguma dependência indisponível.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/HealthResponse\"},\"example\":{\"status\":\"error\",\"timestamp\":\"2026-12-02T01:30:00.000Z\",\"uptimeSeconds\":125,\"version\":\"1.0.0\",\"environment\":\"development\",\"checks\":{\"database\":{\"status\":\"down\"}}}}}}}}},\"/auth/register\":{\"post\":{\"tags\":[\"Autenticação\"],\"summary\":\"Cadastra um novo usuário\",\"description\":\"Cria um usuário. O e-mail é normalizado para minúsculas e deve ser único.\\nA senha precisa ter de 8 a 128 caracteres, com pelo menos uma letra e um número, e é armazenada somente como hash (scrypt).\\n\",\"operationId\":\"registerUser\",\"security\":[],\"requestBody\":{\"required\":true,\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/RegisterRequest\"},\"example\":{\"name\":\"Maria Oliveira\",\"email\":\"maria.oliveira@example.com\",\"password\":\"Senha@123\"}}}},\"responses\":{\"201\":{\"description\":\"Usuário cadastrado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/User\"},\"example\":{\"id\":4,\"name\":\"Maria Oliveira\",\"email\":\"maria.oliveira@example.com\",\"createdAt\":\"2026-12-02T01:30:00.000Z\"}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"409\":{\"description\":\"Já existe um usuário com este e-mail.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"EMAIL_ALREADY_REGISTERED\",\"message\":\"E-mail já cadastrado\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/auth/login\":{\"post\":{\"tags\":[\"Autenticação\"],\"summary\":\"Autentica o usuário e gera o token JWT\",\"description\":\"Valida e-mail e senha e devolve um token JWT (`accessToken`) para ser enviado no cabeçalho `Authorization: Bearer <token>`.\\nPor segurança, a mesma resposta é dada para e-mail inexistente e senha incorreta.\\n\",\"operationId\":\"loginUser\",\"security\":[],\"requestBody\":{\"required\":true,\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/LoginRequest\"},\"example\":{\"email\":\"ana.souza@example.com\",\"password\":\"Senha@123\"}}}},\"responses\":{\"200\":{\"description\":\"Login realizado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/LoginResponse\"},\"example\":{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsInN1YiI6IjEiLCJpYXQiOjE3NjQ2NDAyMDAsImV4cCI6MTc2NDY0MzgwMH0.assinatura-de-exemplo\",\"tokenType\":\"Bearer\",\"expiresIn\":3600,\"user\":{\"id\":1,\"name\":\"Ana Souza\",\"email\":\"ana.souza@example.com\",\"createdAt\":\"2026-12-02T01:00:00.000Z\"}}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"401\":{\"description\":\"E-mail ou senha incorretos.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"},\"WWW-Authenticate\":{\"$ref\":\"#/components/headers/WwwAuthenticate\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"E-mail ou senha inválidos\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/products\":{\"get\":{\"tags\":[\"Produtos\"],\"summary\":\"Lista os produtos\",\"description\":\"Retorna todos os produtos do catálogo, ordenados por `id`, com o estoque atual.\",\"operationId\":\"listProducts\",\"responses\":{\"200\":{\"description\":\"Lista de produtos.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/components/schemas/Product\"}},\"example\":[{\"id\":1,\"name\":\"Arroz Branco Tipo 1 5kg\",\"description\":\"Pacote de arroz branco tipo 1 com 5kg.\",\"price\":29.9,\"stock\":98,\"createdAt\":\"2026-12-02T01:00:00.000Z\"},{\"id\":2,\"name\":\"Feijão Carioca 1kg\",\"description\":\"Feijão carioca tipo 1, pacote de 1kg.\",\"price\":8.49,\"stock\":147,\"createdAt\":\"2026-12-02T01:00:00.000Z\"}]}}},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/products/{id}\":{\"get\":{\"tags\":[\"Produtos\"],\"summary\":\"Consulta um produto\",\"operationId\":\"getProduct\",\"parameters\":[{\"$ref\":\"#/components/parameters/ResourceId\"}],\"responses\":{\"200\":{\"description\":\"Produto encontrado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/Product\"},\"example\":{\"id\":1,\"name\":\"Arroz Branco Tipo 1 5kg\",\"description\":\"Pacote de arroz branco tipo 1 com 5kg.\",\"price\":29.9,\"stock\":98,\"createdAt\":\"2026-12-02T01:00:00.000Z\"}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"404\":{\"description\":\"Produto não encontrado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"PRODUCT_NOT_FOUND\",\"message\":\"Produto não encontrado\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/purchases\":{\"post\":{\"tags\":[\"Compras\"],\"summary\":\"Realiza uma compra\",\"description\":\"Cria uma compra para o usuário autenticado a partir de uma lista de produtos e quantidades.\\n\\n- Os preços são sempre os do cadastro de produtos no momento da compra (não são enviados pelo cliente).\\n- Se o mesmo `productId` aparecer em mais de um item, as quantidades são somadas.\\n- O estoque é validado e baixado na mesma transação: ou a compra inteira é registrada, ou nada é alterado.\\n- Máximo de 50 itens por compra e de 1000 unidades por item.\\n\",\"operationId\":\"createPurchase\",\"requestBody\":{\"required\":true,\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/CreatePurchaseRequest\"},\"example\":{\"items\":[{\"productId\":1,\"quantity\":2},{\"productId\":3,\"quantity\":1}]}}}},\"responses\":{\"201\":{\"description\":\"Compra realizada.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"},\"Location\":{\"description\":\"URL da compra criada.\",\"schema\":{\"type\":\"string\",\"example\":\"/purchases/4\"}}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/Purchase\"},\"example\":{\"id\":4,\"userId\":1,\"items\":[{\"productId\":1,\"productName\":\"Arroz Branco Tipo 1 5kg\",\"unitPrice\":29.9,\"quantity\":2,\"subtotal\":59.8},{\"productId\":3,\"productName\":\"Café Torrado e Moído 500g\",\"unitPrice\":18.9,\"quantity\":1,\"subtotal\":18.9}],\"total\":78.7,\"createdAt\":\"2026-12-02T01:30:00.000Z\"}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"409\":{\"description\":\"Estoque insuficiente para pelo menos um item. Nada foi alterado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"Estoque insuficiente para um ou mais produtos\",\"details\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"requested\":10,\"available\":5}],\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"422\":{\"description\":\"Algum `productId` informado não existe. Nada foi alterado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"PRODUCT_NOT_FOUND\",\"message\":\"Um ou mais produtos informados não existem\",\"details\":[{\"productId\":999}],\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}},\"get\":{\"tags\":[\"Compras\"],\"summary\":\"Lista as compras do usuário autenticado\",\"description\":\"Retorna apenas as compras do usuário dono do token, da mais recente para a mais antiga. Lista vazia se ele ainda não comprou nada.\",\"operationId\":\"listPurchases\",\"responses\":{\"200\":{\"description\":\"Lista de compras.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/components/schemas/Purchase\"}},\"example\":[{\"id\":3,\"userId\":1,\"items\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"unitPrice\":39.9,\"quantity\":1,\"subtotal\":39.9},{\"productId\":9,\"productName\":\"Papel Higiênico 12 rolos\",\"unitPrice\":21.9,\"quantity\":2,\"subtotal\":43.8}],\"total\":83.7,\"createdAt\":\"2026-12-02T01:00:00.000Z\"}]}}},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/purchases/{id}\":{\"get\":{\"tags\":[\"Compras\"],\"summary\":\"Consulta uma compra do usuário autenticado\",\"description\":\"Compras de outros usuários são tratadas como inexistentes (`404`).\",\"operationId\":\"getPurchase\",\"parameters\":[{\"$ref\":\"#/components/parameters/ResourceId\"}],\"responses\":{\"200\":{\"description\":\"Compra encontrada.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/Purchase\"},\"example\":{\"id\":3,\"userId\":1,\"items\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"unitPrice\":39.9,\"quantity\":1,\"subtotal\":39.9},{\"productId\":9,\"productName\":\"Papel Higiênico 12 rolos\",\"unitPrice\":21.9,\"quantity\":2,\"subtotal\":43.8}],\"total\":83.7,\"createdAt\":\"2026-12-02T01:00:00.000Z\"}}}},\"400\":{\"$ref\":\"#/components/responses/ValidationError\"},\"401\":{\"$ref\":\"#/components/responses/Unauthorized\"},\"404\":{\"description\":\"Compra não encontrada (ou pertencente a outro usuário).\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"PURCHASE_NOT_FOUND\",\"message\":\"Compra não encontrada\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}},\"500\":{\"$ref\":\"#/components/responses/InternalError\"}}}},\"/\":{\"get\":{\"tags\":[\"Documentação\"],\"summary\":\"Redireciona para a documentação\",\"description\":\"Atalho para quem abre o endereço base da API no navegador. Responde `302` apontando para `/docs`.\",\"operationId\":\"redirectToDocs\",\"security\":[],\"responses\":{\"302\":{\"description\":\"Redirecionamento para a página do Swagger UI.\",\"headers\":{\"Location\":{\"description\":\"Destino do redirecionamento.\",\"schema\":{\"type\":\"string\",\"example\":\"/docs\"}}}}}}},\"/docs\":{\"get\":{\"tags\":[\"Documentação\"],\"summary\":\"Página do Swagger UI\",\"description\":\"Renderiza esta documentação (HTML). Os arquivos do Swagger UI são carregados de um CDN.\",\"operationId\":\"getDocsPage\",\"security\":[],\"responses\":{\"200\":{\"description\":\"Página HTML do Swagger UI.\",\"content\":{\"text/html\":{\"schema\":{\"type\":\"string\"}}}}}}},\"/docs.json\":{\"get\":{\"tags\":[\"Documentação\"],\"summary\":\"Contrato OpenAPI em JSON\",\"description\":\"Útil para importar a API no Postman, Insomnia ou gerar clientes.\",\"operationId\":\"getOpenApiSpec\",\"security\":[],\"responses\":{\"200\":{\"description\":\"Documento OpenAPI 3.0.\",\"content\":{\"application/json\":{\"schema\":{\"type\":\"object\"}}}}}}}},\"components\":{\"securitySchemes\":{\"bearerAuth\":{\"type\":\"http\",\"scheme\":\"bearer\",\"bearerFormat\":\"JWT\",\"description\":\"Informe o `accessToken` obtido em `POST /auth/login` (sem o prefixo `Bearer`).\"}},\"parameters\":{\"ResourceId\":{\"name\":\"id\",\"in\":\"path\",\"required\":true,\"description\":\"Identificador numérico do recurso (inteiro positivo).\",\"schema\":{\"type\":\"integer\",\"minimum\":1,\"example\":1}}},\"headers\":{\"RequestId\":{\"description\":\"Identificador da requisição. Use-o para localizar os eventos nos logs.\",\"schema\":{\"type\":\"string\",\"example\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}},\"WwwAuthenticate\":{\"description\":\"Esquema de autenticação esperado.\",\"schema\":{\"type\":\"string\",\"example\":\"Bearer realm=\\\"compras-api\\\"\"}}},\"responses\":{\"ValidationError\":{\"description\":\"Dados da requisição inválidos (`VALIDATION_ERROR`) ou corpo que não é um JSON válido (`INVALID_JSON`).\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"examples\":{\"camposInvalidos\":{\"summary\":\"Campos inválidos\",\"value\":{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"body\",\"field\":\"email\",\"message\":\"E-mail inválido\"},{\"location\":\"body\",\"field\":\"password\",\"message\":\"Deve ter pelo menos 8 caracteres\"}],\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}},\"jsonInvalido\":{\"summary\":\"JSON malformado\",\"value\":{\"error\":{\"code\":\"INVALID_JSON\",\"message\":\"O corpo da requisição não é um JSON válido\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}}}},\"Unauthorized\":{\"description\":\"Token ausente, inválido ou expirado.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"},\"WWW-Authenticate\":{\"$ref\":\"#/components/headers/WwwAuthenticate\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"examples\":{\"tokenAusente\":{\"summary\":\"Cabeçalho Authorization não informado\",\"value\":{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}},\"tokenInvalido\":{\"summary\":\"Token inválido\",\"value\":{\"error\":{\"code\":\"INVALID_TOKEN\",\"message\":\"Token inválido\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}},\"tokenExpirado\":{\"summary\":\"Token expirado\",\"value\":{\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"Token expirado\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}}}},\"InternalError\":{\"description\":\"Falha inesperada. Use o `requestId` para localizar o erro (com stack trace) em `logs/error.log`.\",\"headers\":{\"X-Request-Id\":{\"$ref\":\"#/components/headers/RequestId\"}},\"content\":{\"application/json\":{\"schema\":{\"$ref\":\"#/components/schemas/ErrorResponse\"},\"example\":{\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"Erro interno do servidor\",\"requestId\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}}},\"schemas\":{\"RegisterRequest\":{\"type\":\"object\",\"required\":[\"name\",\"email\",\"password\"],\"properties\":{\"name\":{\"type\":\"string\",\"minLength\":2,\"maxLength\":100,\"example\":\"Maria Oliveira\"},\"email\":{\"type\":\"string\",\"format\":\"email\",\"maxLength\":254,\"description\":\"Convertido para minúsculas. Deve ser único.\",\"example\":\"maria.oliveira@example.com\"},\"password\":{\"type\":\"string\",\"format\":\"password\",\"minLength\":8,\"maxLength\":128,\"description\":\"Pelo menos uma letra e um número.\",\"example\":\"Senha@123\"}}},\"LoginRequest\":{\"type\":\"object\",\"required\":[\"email\",\"password\"],\"properties\":{\"email\":{\"type\":\"string\",\"format\":\"email\",\"example\":\"ana.souza@example.com\"},\"password\":{\"type\":\"string\",\"format\":\"password\",\"example\":\"Senha@123\"}}},\"User\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"email\",\"createdAt\"],\"properties\":{\"id\":{\"type\":\"integer\",\"example\":1},\"name\":{\"type\":\"string\",\"example\":\"Ana Souza\"},\"email\":{\"type\":\"string\",\"format\":\"email\",\"example\":\"ana.souza@example.com\"},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"example\":\"2026-12-02T01:00:00.000Z\"}}},\"LoginResponse\":{\"type\":\"object\",\"required\":[\"accessToken\",\"tokenType\",\"expiresIn\",\"user\"],\"properties\":{\"accessToken\":{\"type\":\"string\",\"description\":\"Token JWT assinado (HS256). Envie no cabeçalho `Authorization: Bearer <accessToken>`.\",\"example\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsInN1YiI6IjEiLCJpYXQiOjE3NjQ2NDAyMDAsImV4cCI6MTc2NDY0MzgwMH0.assinatura-de-exemplo\"},\"tokenType\":{\"type\":\"string\",\"enum\":[\"Bearer\"]},\"expiresIn\":{\"type\":\"integer\",\"description\":\"Validade do token, em segundos.\",\"example\":3600},\"user\":{\"$ref\":\"#/components/schemas/User\"}}},\"Product\":{\"type\":\"object\",\"required\":[\"id\",\"name\",\"description\",\"price\",\"stock\",\"createdAt\"],\"properties\":{\"id\":{\"type\":\"integer\",\"example\":1},\"name\":{\"type\":\"string\",\"example\":\"Arroz Branco Tipo 1 5kg\"},\"description\":{\"type\":\"string\",\"nullable\":true,\"example\":\"Pacote de arroz branco tipo 1 com 5kg.\"},\"price\":{\"type\":\"number\",\"format\":\"double\",\"description\":\"Preço unitário em reais (BRL).\",\"example\":29.9},\"stock\":{\"type\":\"integer\",\"minimum\":0,\"description\":\"Unidades disponíveis em estoque.\",\"example\":98},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"example\":\"2026-12-02T01:00:00.000Z\"}}},\"PurchaseItemRequest\":{\"type\":\"object\",\"required\":[\"productId\",\"quantity\"],\"properties\":{\"productId\":{\"type\":\"integer\",\"minimum\":1,\"example\":1},\"quantity\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":1000,\"example\":2}}},\"CreatePurchaseRequest\":{\"type\":\"object\",\"required\":[\"items\"],\"properties\":{\"items\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":50,\"items\":{\"$ref\":\"#/components/schemas/PurchaseItemRequest\"}}}},\"PurchaseItem\":{\"type\":\"object\",\"required\":[\"productId\",\"productName\",\"unitPrice\",\"quantity\",\"subtotal\"],\"properties\":{\"productId\":{\"type\":\"integer\",\"example\":1},\"productName\":{\"type\":\"string\",\"description\":\"Nome do produto no momento da compra.\",\"example\":\"Arroz Branco Tipo 1 5kg\"},\"unitPrice\":{\"type\":\"number\",\"format\":\"double\",\"description\":\"Preço unitário no momento da compra, em reais (BRL).\",\"example\":29.9},\"quantity\":{\"type\":\"integer\",\"example\":2},\"subtotal\":{\"type\":\"number\",\"format\":\"double\",\"description\":\"unitPrice x quantity, em reais (BRL).\",\"example\":59.8}}},\"Purchase\":{\"type\":\"object\",\"required\":[\"id\",\"userId\",\"items\",\"total\",\"createdAt\"],\"properties\":{\"id\":{\"type\":\"integer\",\"example\":4},\"userId\":{\"type\":\"integer\",\"example\":1},\"items\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/components/schemas/PurchaseItem\"}},\"total\":{\"type\":\"number\",\"format\":\"double\",\"description\":\"Soma dos subtotais, em reais (BRL).\",\"example\":78.7},\"createdAt\":{\"type\":\"string\",\"format\":\"date-time\",\"example\":\"2026-12-02T01:30:00.000Z\"}}},\"HealthResponse\":{\"type\":\"object\",\"required\":[\"status\",\"timestamp\",\"uptimeSeconds\",\"version\",\"environment\",\"checks\"],\"properties\":{\"status\":{\"type\":\"string\",\"enum\":[\"ok\",\"error\"],\"description\":\"`ok` somente se todas as verificações passaram.\"},\"timestamp\":{\"type\":\"string\",\"format\":\"date-time\",\"example\":\"2026-12-02T01:30:00.000Z\"},\"uptimeSeconds\":{\"type\":\"integer\",\"description\":\"Tempo desde que o processo foi iniciado.\",\"example\":125},\"version\":{\"type\":\"string\",\"example\":\"1.0.0\"},\"environment\":{\"type\":\"string\",\"example\":\"development\"},\"checks\":{\"type\":\"object\",\"required\":[\"database\"],\"properties\":{\"database\":{\"type\":\"object\",\"required\":[\"status\"],\"properties\":{\"status\":{\"type\":\"string\",\"enum\":[\"up\",\"down\"],\"example\":\"up\"},\"responseTimeMs\":{\"type\":\"number\",\"description\":\"Tempo de resposta do banco (presente quando `status` é `up`).\",\"example\":0.05}}}}}}},\"ErrorResponse\":{\"type\":\"object\",\"required\":[\"error\"],\"properties\":{\"error\":{\"type\":\"object\",\"required\":[\"code\",\"message\",\"requestId\"],\"properties\":{\"code\":{\"type\":\"string\",\"description\":\"Código estável do erro. Use-o (em vez da mensagem) para tratar erros no cliente.\",\"example\":\"VALIDATION_ERROR\"},\"message\":{\"type\":\"string\",\"description\":\"Mensagem legível, em português.\",\"example\":\"Dados da requisição inválidos\"},\"details\":{\"type\":\"array\",\"description\":\"Informações adicionais, presentes apenas em alguns erros:\\ncampos inválidos (`location`, `field`, `message`), produtos sem estoque (`productId`, `productName`, `requested`, `available`)\\nou produtos inexistentes (`productId`).\\n\",\"items\":{\"type\":\"object\",\"additionalProperties\":true},\"example\":[{\"location\":\"body\",\"field\":\"email\",\"message\":\"E-mail inválido\"}]},\"requestId\":{\"type\":\"string\",\"description\":\"Mesmo valor do cabeçalho `X-Request-Id`. Use-o para localizar o evento nos logs.\",\"example\":\"3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11\"}}}}}}}}",
+        "bodyJson": {
+          "openapi": "3.0.3",
+          "info": {
+            "title": "API de Compras",
+            "version": "1.0.0",
+            "description": "API REST para **controle de compras**: cadastro e login de usuários, consulta de produtos e realização de compras.\n\n## Como usar (passo a passo)\n1. Cadastre um usuário em `POST /auth/register` ou use um dos usuários de teste (veja o README).\n2. Faça login em `POST /auth/login` e copie o valor de `accessToken`.\n3. Clique em **Authorize** (cadeado), cole o token (sem o prefixo `Bearer`) e confirme.\n4. Consulte os produtos e realize compras com `POST /purchases`.\n\n## Autenticação\nAs rotas de produtos e compras exigem o cabeçalho `Authorization: Bearer <accessToken>` (token JWT).\nO token expira após o tempo informado em `expiresIn` (segundos) no login.\n\n## Convenções\n- Valores monetários em reais (BRL), com duas casas decimais.\n- Datas no formato ISO 8601, em UTC.\n- Toda resposta traz o cabeçalho `X-Request-Id`. Você também pode enviá-lo na requisição para rastrear a chamada nos logs.\n- Erros seguem sempre o formato `{ \"error\": { \"code\", \"message\", \"details\", \"requestId\" } }`. Use `code` (estável) em vez de `message` para tratar erros.\n- O banco de dados é em memória: tudo volta ao estado inicial (dados de teste) quando a API reinicia.\n\n## Códigos de erro\n| Código | HTTP | Quando ocorre |\n|---|---|---|\n| `VALIDATION_ERROR` | 400 | Parâmetros ou corpo com campos inválidos (veja `details`) |\n| `INVALID_JSON` | 400 | O corpo da requisição não é um JSON válido |\n| `TOKEN_MISSING` | 401 | Cabeçalho `Authorization` não informado |\n| `INVALID_TOKEN` | 401 | Token malformado, com assinatura inválida ou de usuário inexistente |\n| `TOKEN_EXPIRED` | 401 | Token expirado: faça login novamente |\n| `INVALID_CREDENTIALS` | 401 | E-mail ou senha incorretos no login |\n| `PRODUCT_NOT_FOUND` | 404 / 422 | Produto inexistente (404 na consulta; 422 dentro de uma compra) |\n| `PURCHASE_NOT_FOUND` | 404 | Compra inexistente ou de outro usuário |\n| `ROUTE_NOT_FOUND` | 404 | Rota ou verbo inexistente |\n| `EMAIL_ALREADY_REGISTERED` | 409 | E-mail já cadastrado |\n| `INSUFFICIENT_STOCK` | 409 | Estoque insuficiente para algum item da compra |\n| `PAYLOAD_TOO_LARGE` | 413 | Corpo da requisição maior que 100 KB |\n| `INTERNAL_ERROR` | 500 | Falha inesperada: informe o `requestId` para investigar nos logs |\n"
+          },
+          "servers": [
+            {
+              "url": "/",
+              "description": "Servidor atual"
+            }
+          ],
+          "tags": [
+            {
+              "name": "Saúde",
+              "description": "Verificação de disponibilidade da API."
+            },
+            {
+              "name": "Autenticação",
+              "description": "Cadastro e login de usuários."
+            },
+            {
+              "name": "Produtos",
+              "description": "Catálogo de produtos (somente leitura)."
+            },
+            {
+              "name": "Compras",
+              "description": "Realização e consulta das compras do usuário autenticado."
+            },
+            {
+              "name": "Documentação",
+              "description": "Contrato OpenAPI desta API."
+            }
+          ],
+          "security": [
+            {
+              "bearerAuth": []
+            }
+          ],
+          "paths": {
+            "/health": {
+              "get": {
+                "tags": [
+                  "Saúde"
+                ],
+                "summary": "Verifica se a API está de pé e saudável",
+                "description": "Retorna `200` quando todas as verificações passam e `503` quando alguma falha (por exemplo, banco de dados indisponível).\nNão exige autenticação.\n",
+                "operationId": "getHealth",
+                "security": [],
+                "responses": {
+                  "200": {
+                    "description": "API saudável.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/HealthResponse"
+                        },
+                        "example": {
+                          "status": "ok",
+                          "timestamp": "2026-12-02T01:30:00.000Z",
+                          "uptimeSeconds": 125,
+                          "version": "1.0.0",
+                          "environment": "development",
+                          "checks": {
+                            "database": {
+                              "status": "up",
+                              "responseTimeMs": 0.05
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "503": {
+                    "description": "API de pé, porém com alguma dependência indisponível.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/HealthResponse"
+                        },
+                        "example": {
+                          "status": "error",
+                          "timestamp": "2026-12-02T01:30:00.000Z",
+                          "uptimeSeconds": 125,
+                          "version": "1.0.0",
+                          "environment": "development",
+                          "checks": {
+                            "database": {
+                              "status": "down"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "/auth/register": {
+              "post": {
+                "tags": [
+                  "Autenticação"
+                ],
+                "summary": "Cadastra um novo usuário",
+                "description": "Cria um usuário. O e-mail é normalizado para minúsculas e deve ser único.\nA senha precisa ter de 8 a 128 caracteres, com pelo menos uma letra e um número, e é armazenada somente como hash (scrypt).\n",
+                "operationId": "registerUser",
+                "security": [],
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/RegisterRequest"
+                      },
+                      "example": {
+                        "name": "Maria Oliveira",
+                        "email": "maria.oliveira@example.com",
+                        "password": "Senha@123"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "201": {
+                    "description": "Usuário cadastrado.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/User"
+                        },
+                        "example": {
+                          "id": 4,
+                          "name": "Maria Oliveira",
+                          "email": "maria.oliveira@example.com",
+                          "createdAt": "2026-12-02T01:30:00.000Z"
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "$ref": "#/components/responses/ValidationError"
+                  },
+                  "409": {
+                    "description": "Já existe um usuário com este e-mail.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ErrorResponse"
+                        },
+                        "example": {
+                          "error": {
+                            "code": "EMAIL_ALREADY_REGISTERED",
+                            "message": "E-mail já cadastrado",
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "500": {
+                    "$ref": "#/components/responses/InternalError"
+                  }
+                }
+              }
+            },
+            "/auth/login": {
+              "post": {
+                "tags": [
+                  "Autenticação"
+                ],
+                "summary": "Autentica o usuário e gera o token JWT",
+                "description": "Valida e-mail e senha e devolve um token JWT (`accessToken`) para ser enviado no cabeçalho `Authorization: Bearer <token>`.\nPor segurança, a mesma resposta é dada para e-mail inexistente e senha incorreta.\n",
+                "operationId": "loginUser",
+                "security": [],
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/LoginRequest"
+                      },
+                      "example": {
+                        "email": "ana.souza@example.com",
+                        "password": "Senha@123"
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "200": {
+                    "description": "Login realizado.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/LoginResponse"
+                        },
+                        "example": {
+                          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsInN1YiI6IjEiLCJpYXQiOjE3NjQ2NDAyMDAsImV4cCI6MTc2NDY0MzgwMH0.assinatura-de-exemplo",
+                          "tokenType": "Bearer",
+                          "expiresIn": 3600,
+                          "user": {
+                            "id": 1,
+                            "name": "Ana Souza",
+                            "email": "ana.souza@example.com",
+                            "createdAt": "2026-12-02T01:00:00.000Z"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "$ref": "#/components/responses/ValidationError"
+                  },
+                  "401": {
+                    "description": "E-mail ou senha incorretos.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      },
+                      "WWW-Authenticate": {
+                        "$ref": "#/components/headers/WwwAuthenticate"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ErrorResponse"
+                        },
+                        "example": {
+                          "error": {
+                            "code": "INVALID_CREDENTIALS",
+                            "message": "E-mail ou senha inválidos",
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "500": {
+                    "$ref": "#/components/responses/InternalError"
+                  }
+                }
+              }
+            },
+            "/products": {
+              "get": {
+                "tags": [
+                  "Produtos"
+                ],
+                "summary": "Lista os produtos",
+                "description": "Retorna todos os produtos do catálogo, ordenados por `id`, com o estoque atual.",
+                "operationId": "listProducts",
+                "responses": {
+                  "200": {
+                    "description": "Lista de produtos.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Product"
+                          }
+                        },
+                        "example": [
+                          {
+                            "id": 1,
+                            "name": "Arroz Branco Tipo 1 5kg",
+                            "description": "Pacote de arroz branco tipo 1 com 5kg.",
+                            "price": 29.9,
+                            "stock": 98,
+                            "createdAt": "2026-12-02T01:00:00.000Z"
+                          },
+                          {
+                            "id": 2,
+                            "name": "Feijão Carioca 1kg",
+                            "description": "Feijão carioca tipo 1, pacote de 1kg.",
+                            "price": 8.49,
+                            "stock": 147,
+                            "createdAt": "2026-12-02T01:00:00.000Z"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "401": {
+                    "$ref": "#/components/responses/Unauthorized"
+                  },
+                  "500": {
+                    "$ref": "#/components/responses/InternalError"
+                  }
+                }
+              }
+            },
+            "/products/{id}": {
+              "get": {
+                "tags": [
+                  "Produtos"
+                ],
+                "summary": "Consulta um produto",
+                "operationId": "getProduct",
+                "parameters": [
+                  {
+                    "$ref": "#/components/parameters/ResourceId"
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Produto encontrado.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/Product"
+                        },
+                        "example": {
+                          "id": 1,
+                          "name": "Arroz Branco Tipo 1 5kg",
+                          "description": "Pacote de arroz branco tipo 1 com 5kg.",
+                          "price": 29.9,
+                          "stock": 98,
+                          "createdAt": "2026-12-02T01:00:00.000Z"
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "$ref": "#/components/responses/ValidationError"
+                  },
+                  "401": {
+                    "$ref": "#/components/responses/Unauthorized"
+                  },
+                  "404": {
+                    "description": "Produto não encontrado.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ErrorResponse"
+                        },
+                        "example": {
+                          "error": {
+                            "code": "PRODUCT_NOT_FOUND",
+                            "message": "Produto não encontrado",
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "500": {
+                    "$ref": "#/components/responses/InternalError"
+                  }
+                }
+              }
+            },
+            "/purchases": {
+              "post": {
+                "tags": [
+                  "Compras"
+                ],
+                "summary": "Realiza uma compra",
+                "description": "Cria uma compra para o usuário autenticado a partir de uma lista de produtos e quantidades.\n\n- Os preços são sempre os do cadastro de produtos no momento da compra (não são enviados pelo cliente).\n- Se o mesmo `productId` aparecer em mais de um item, as quantidades são somadas.\n- O estoque é validado e baixado na mesma transação: ou a compra inteira é registrada, ou nada é alterado.\n- Máximo de 50 itens por compra e de 1000 unidades por item.\n",
+                "operationId": "createPurchase",
+                "requestBody": {
+                  "required": true,
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/CreatePurchaseRequest"
+                      },
+                      "example": {
+                        "items": [
+                          {
+                            "productId": 1,
+                            "quantity": 2
+                          },
+                          {
+                            "productId": 3,
+                            "quantity": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "responses": {
+                  "201": {
+                    "description": "Compra realizada.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      },
+                      "Location": {
+                        "description": "URL da compra criada.",
+                        "schema": {
+                          "type": "string",
+                          "example": "/purchases/4"
+                        }
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/Purchase"
+                        },
+                        "example": {
+                          "id": 4,
+                          "userId": 1,
+                          "items": [
+                            {
+                              "productId": 1,
+                              "productName": "Arroz Branco Tipo 1 5kg",
+                              "unitPrice": 29.9,
+                              "quantity": 2,
+                              "subtotal": 59.8
+                            },
+                            {
+                              "productId": 3,
+                              "productName": "Café Torrado e Moído 500g",
+                              "unitPrice": 18.9,
+                              "quantity": 1,
+                              "subtotal": 18.9
+                            }
+                          ],
+                          "total": 78.7,
+                          "createdAt": "2026-12-02T01:30:00.000Z"
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "$ref": "#/components/responses/ValidationError"
+                  },
+                  "401": {
+                    "$ref": "#/components/responses/Unauthorized"
+                  },
+                  "409": {
+                    "description": "Estoque insuficiente para pelo menos um item. Nada foi alterado.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ErrorResponse"
+                        },
+                        "example": {
+                          "error": {
+                            "code": "INSUFFICIENT_STOCK",
+                            "message": "Estoque insuficiente para um ou mais produtos",
+                            "details": [
+                              {
+                                "productId": 10,
+                                "productName": "Azeite Extra Virgem 500ml",
+                                "requested": 10,
+                                "available": 5
+                              }
+                            ],
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "422": {
+                    "description": "Algum `productId` informado não existe. Nada foi alterado.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ErrorResponse"
+                        },
+                        "example": {
+                          "error": {
+                            "code": "PRODUCT_NOT_FOUND",
+                            "message": "Um ou mais produtos informados não existem",
+                            "details": [
+                              {
+                                "productId": 999
+                              }
+                            ],
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "500": {
+                    "$ref": "#/components/responses/InternalError"
+                  }
+                }
+              },
+              "get": {
+                "tags": [
+                  "Compras"
+                ],
+                "summary": "Lista as compras do usuário autenticado",
+                "description": "Retorna apenas as compras do usuário dono do token, da mais recente para a mais antiga. Lista vazia se ele ainda não comprou nada.",
+                "operationId": "listPurchases",
+                "responses": {
+                  "200": {
+                    "description": "Lista de compras.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Purchase"
+                          }
+                        },
+                        "example": [
+                          {
+                            "id": 3,
+                            "userId": 1,
+                            "items": [
+                              {
+                                "productId": 10,
+                                "productName": "Azeite Extra Virgem 500ml",
+                                "unitPrice": 39.9,
+                                "quantity": 1,
+                                "subtotal": 39.9
+                              },
+                              {
+                                "productId": 9,
+                                "productName": "Papel Higiênico 12 rolos",
+                                "unitPrice": 21.9,
+                                "quantity": 2,
+                                "subtotal": 43.8
+                              }
+                            ],
+                            "total": 83.7,
+                            "createdAt": "2026-12-02T01:00:00.000Z"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "401": {
+                    "$ref": "#/components/responses/Unauthorized"
+                  },
+                  "500": {
+                    "$ref": "#/components/responses/InternalError"
+                  }
+                }
+              }
+            },
+            "/purchases/{id}": {
+              "get": {
+                "tags": [
+                  "Compras"
+                ],
+                "summary": "Consulta uma compra do usuário autenticado",
+                "description": "Compras de outros usuários são tratadas como inexistentes (`404`).",
+                "operationId": "getPurchase",
+                "parameters": [
+                  {
+                    "$ref": "#/components/parameters/ResourceId"
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Compra encontrada.",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/Purchase"
+                        },
+                        "example": {
+                          "id": 3,
+                          "userId": 1,
+                          "items": [
+                            {
+                              "productId": 10,
+                              "productName": "Azeite Extra Virgem 500ml",
+                              "unitPrice": 39.9,
+                              "quantity": 1,
+                              "subtotal": 39.9
+                            },
+                            {
+                              "productId": 9,
+                              "productName": "Papel Higiênico 12 rolos",
+                              "unitPrice": 21.9,
+                              "quantity": 2,
+                              "subtotal": 43.8
+                            }
+                          ],
+                          "total": 83.7,
+                          "createdAt": "2026-12-02T01:00:00.000Z"
+                        }
+                      }
+                    }
+                  },
+                  "400": {
+                    "$ref": "#/components/responses/ValidationError"
+                  },
+                  "401": {
+                    "$ref": "#/components/responses/Unauthorized"
+                  },
+                  "404": {
+                    "description": "Compra não encontrada (ou pertencente a outro usuário).",
+                    "headers": {
+                      "X-Request-Id": {
+                        "$ref": "#/components/headers/RequestId"
+                      }
+                    },
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/ErrorResponse"
+                        },
+                        "example": {
+                          "error": {
+                            "code": "PURCHASE_NOT_FOUND",
+                            "message": "Compra não encontrada",
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "500": {
+                    "$ref": "#/components/responses/InternalError"
+                  }
+                }
+              }
+            },
+            "/": {
+              "get": {
+                "tags": [
+                  "Documentação"
+                ],
+                "summary": "Redireciona para a documentação",
+                "description": "Atalho para quem abre o endereço base da API no navegador. Responde `302` apontando para `/docs`.",
+                "operationId": "redirectToDocs",
+                "security": [],
+                "responses": {
+                  "302": {
+                    "description": "Redirecionamento para a página do Swagger UI.",
+                    "headers": {
+                      "Location": {
+                        "description": "Destino do redirecionamento.",
+                        "schema": {
+                          "type": "string",
+                          "example": "/docs"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "/docs": {
+              "get": {
+                "tags": [
+                  "Documentação"
+                ],
+                "summary": "Página do Swagger UI",
+                "description": "Renderiza esta documentação (HTML). Os arquivos do Swagger UI são carregados de um CDN.",
+                "operationId": "getDocsPage",
+                "security": [],
+                "responses": {
+                  "200": {
+                    "description": "Página HTML do Swagger UI.",
+                    "content": {
+                      "text/html": {
+                        "schema": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "/docs.json": {
+              "get": {
+                "tags": [
+                  "Documentação"
+                ],
+                "summary": "Contrato OpenAPI em JSON",
+                "description": "Útil para importar a API no Postman, Insomnia ou gerar clientes.",
+                "operationId": "getOpenApiSpec",
+                "security": [],
+                "responses": {
+                  "200": {
+                    "description": "Documento OpenAPI 3.0.",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "components": {
+            "securitySchemes": {
+              "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "description": "Informe o `accessToken` obtido em `POST /auth/login` (sem o prefixo `Bearer`)."
+              }
+            },
+            "parameters": {
+              "ResourceId": {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "description": "Identificador numérico do recurso (inteiro positivo).",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "example": 1
+                }
+              }
+            },
+            "headers": {
+              "RequestId": {
+                "description": "Identificador da requisição. Use-o para localizar os eventos nos logs.",
+                "schema": {
+                  "type": "string",
+                  "example": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                }
+              },
+              "WwwAuthenticate": {
+                "description": "Esquema de autenticação esperado.",
+                "schema": {
+                  "type": "string",
+                  "example": "Bearer realm=\"compras-api\""
+                }
+              }
+            },
+            "responses": {
+              "ValidationError": {
+                "description": "Dados da requisição inválidos (`VALIDATION_ERROR`) ou corpo que não é um JSON válido (`INVALID_JSON`).",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "examples": {
+                      "camposInvalidos": {
+                        "summary": "Campos inválidos",
+                        "value": {
+                          "error": {
+                            "code": "VALIDATION_ERROR",
+                            "message": "Dados da requisição inválidos",
+                            "details": [
+                              {
+                                "location": "body",
+                                "field": "email",
+                                "message": "E-mail inválido"
+                              },
+                              {
+                                "location": "body",
+                                "field": "password",
+                                "message": "Deve ter pelo menos 8 caracteres"
+                              }
+                            ],
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      },
+                      "jsonInvalido": {
+                        "summary": "JSON malformado",
+                        "value": {
+                          "error": {
+                            "code": "INVALID_JSON",
+                            "message": "O corpo da requisição não é um JSON válido",
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "Unauthorized": {
+                "description": "Token ausente, inválido ou expirado.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  },
+                  "WWW-Authenticate": {
+                    "$ref": "#/components/headers/WwwAuthenticate"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "examples": {
+                      "tokenAusente": {
+                        "summary": "Cabeçalho Authorization não informado",
+                        "value": {
+                          "error": {
+                            "code": "TOKEN_MISSING",
+                            "message": "Token de autenticação não informado",
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      },
+                      "tokenInvalido": {
+                        "summary": "Token inválido",
+                        "value": {
+                          "error": {
+                            "code": "INVALID_TOKEN",
+                            "message": "Token inválido",
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      },
+                      "tokenExpirado": {
+                        "summary": "Token expirado",
+                        "value": {
+                          "error": {
+                            "code": "TOKEN_EXPIRED",
+                            "message": "Token expirado",
+                            "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "InternalError": {
+                "description": "Falha inesperada. Use o `requestId` para localizar o erro (com stack trace) em `logs/error.log`.",
+                "headers": {
+                  "X-Request-Id": {
+                    "$ref": "#/components/headers/RequestId"
+                  }
+                },
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    "example": {
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "Erro interno do servidor",
+                        "requestId": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "schemas": {
+              "RegisterRequest": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100,
+                    "example": "Maria Oliveira"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254,
+                    "description": "Convertido para minúsculas. Deve ser único.",
+                    "example": "maria.oliveira@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "minLength": 8,
+                    "maxLength": 128,
+                    "description": "Pelo menos uma letra e um número.",
+                    "example": "Senha@123"
+                  }
+                }
+              },
+              "LoginRequest": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "example": "ana.souza@example.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password",
+                    "example": "Senha@123"
+                  }
+                }
+              },
+              "User": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "email",
+                  "createdAt"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Ana Souza"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "example": "ana.souza@example.com"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-12-02T01:00:00.000Z"
+                  }
+                }
+              },
+              "LoginResponse": {
+                "type": "object",
+                "required": [
+                  "accessToken",
+                  "tokenType",
+                  "expiresIn",
+                  "user"
+                ],
+                "properties": {
+                  "accessToken": {
+                    "type": "string",
+                    "description": "Token JWT assinado (HS256). Envie no cabeçalho `Authorization: Bearer <accessToken>`.",
+                    "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsInN1YiI6IjEiLCJpYXQiOjE3NjQ2NDAyMDAsImV4cCI6MTc2NDY0MzgwMH0.assinatura-de-exemplo"
+                  },
+                  "tokenType": {
+                    "type": "string",
+                    "enum": [
+                      "Bearer"
+                    ]
+                  },
+                  "expiresIn": {
+                    "type": "integer",
+                    "description": "Validade do token, em segundos.",
+                    "example": 3600
+                  },
+                  "user": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              },
+              "Product": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "description",
+                  "price",
+                  "stock",
+                  "createdAt"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Arroz Branco Tipo 1 5kg"
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "Pacote de arroz branco tipo 1 com 5kg."
+                  },
+                  "price": {
+                    "type": "number",
+                    "format": "double",
+                    "description": "Preço unitário em reais (BRL).",
+                    "example": 29.9
+                  },
+                  "stock": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Unidades disponíveis em estoque.",
+                    "example": 98
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-12-02T01:00:00.000Z"
+                  }
+                }
+              },
+              "PurchaseItemRequest": {
+                "type": "object",
+                "required": [
+                  "productId",
+                  "quantity"
+                ],
+                "properties": {
+                  "productId": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "example": 1
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "example": 2
+                  }
+                }
+              },
+              "CreatePurchaseRequest": {
+                "type": "object",
+                "required": [
+                  "items"
+                ],
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "items": {
+                      "$ref": "#/components/schemas/PurchaseItemRequest"
+                    }
+                  }
+                }
+              },
+              "PurchaseItem": {
+                "type": "object",
+                "required": [
+                  "productId",
+                  "productName",
+                  "unitPrice",
+                  "quantity",
+                  "subtotal"
+                ],
+                "properties": {
+                  "productId": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Nome do produto no momento da compra.",
+                    "example": "Arroz Branco Tipo 1 5kg"
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "format": "double",
+                    "description": "Preço unitário no momento da compra, em reais (BRL).",
+                    "example": 29.9
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "example": 2
+                  },
+                  "subtotal": {
+                    "type": "number",
+                    "format": "double",
+                    "description": "unitPrice x quantity, em reais (BRL).",
+                    "example": 59.8
+                  }
+                }
+              },
+              "Purchase": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "userId",
+                  "items",
+                  "total",
+                  "createdAt"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 4
+                  },
+                  "userId": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/PurchaseItem"
+                    }
+                  },
+                  "total": {
+                    "type": "number",
+                    "format": "double",
+                    "description": "Soma dos subtotais, em reais (BRL).",
+                    "example": 78.7
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-12-02T01:30:00.000Z"
+                  }
+                }
+              },
+              "HealthResponse": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "timestamp",
+                  "uptimeSeconds",
+                  "version",
+                  "environment",
+                  "checks"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "error"
+                    ],
+                    "description": "`ok` somente se todas as verificações passaram."
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2026-12-02T01:30:00.000Z"
+                  },
+                  "uptimeSeconds": {
+                    "type": "integer",
+                    "description": "Tempo desde que o processo foi iniciado.",
+                    "example": 125
+                  },
+                  "version": {
+                    "type": "string",
+                    "example": "1.0.0"
+                  },
+                  "environment": {
+                    "type": "string",
+                    "example": "development"
+                  },
+                  "checks": {
+                    "type": "object",
+                    "required": [
+                      "database"
+                    ],
+                    "properties": {
+                      "database": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "up",
+                              "down"
+                            ],
+                            "example": "up"
+                          },
+                          "responseTimeMs": {
+                            "type": "number",
+                            "description": "Tempo de resposta do banco (presente quando `status` é `up`).",
+                            "example": 0.05
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "ErrorResponse": {
+                "type": "object",
+                "required": [
+                  "error"
+                ],
+                "properties": {
+                  "error": {
+                    "type": "object",
+                    "required": [
+                      "code",
+                      "message",
+                      "requestId"
+                    ],
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "description": "Código estável do erro. Use-o (em vez da mensagem) para tratar erros no cliente.",
+                        "example": "VALIDATION_ERROR"
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "Mensagem legível, em português.",
+                        "example": "Dados da requisição inválidos"
+                      },
+                      "details": {
+                        "type": "array",
+                        "description": "Informações adicionais, presentes apenas em alguns erros:\ncampos inválidos (`location`, `field`, `message`), produtos sem estoque (`productId`, `productName`, `requested`, `available`)\nou produtos inexistentes (`productId`).\n",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "example": [
+                          {
+                            "location": "body",
+                            "field": "email",
+                            "message": "E-mail inválido"
+                          }
+                        ]
+                      },
+                      "requestId": {
+                        "type": "string",
+                        "description": "Mesmo valor do cabeçalho `X-Request-Id`. Use-o para localizar o evento nos logs.",
+                        "example": "3f2b8f0e-6a0c-4d3e-9a47-0d2f1f5a9c11"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "validation": {
+        "schemaValid": true,
+        "errors": [],
+        "undeclared": []
+      },
+      "verdict": "APROVADO"
+    }
+  ]
+}

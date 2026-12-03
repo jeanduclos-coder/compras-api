@@ -1,0 +1,96 @@
+{
+  "id": "T17",
+  "method": "POST",
+  "swaggerPath": "/purchases",
+  "operation": "POST /purchases",
+  "expectedStatus": 409,
+  "scenario": "Compra de 6× Azeite (produto 10, estoque 5): estoque insuficiente.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./purchases.post.responses.409",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 24,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/purchases",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    },
+    "body": {
+      "items": [
+        {
+          "productId": 10,
+          "quantity": 6
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 409,
+    "statusText": "Conflict",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "e6c05c78-e02b-48e1-833f-069c0b7644c7",
+    "bodyText": "{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"Estoque insuficiente para um ou mais produtos\",\"details\":[{\"productId\":10,\"productName\":\"Azeite Extra Virgem 500ml\",\"requested\":6,\"available\":5}],\"requestId\":\"e6c05c78-e02b-48e1-833f-069c0b7644c7\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "INSUFFICIENT_STOCK",
+        "message": "Estoque insuficiente para um ou mais produtos",
+        "details": [
+          {
+            "productId": 10,
+            "productName": "Azeite Extra Virgem 500ml",
+            "requested": 6,
+            "available": 5
+          }
+        ],
+        "requestId": "e6c05c78-e02b-48e1-833f-069c0b7644c7"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

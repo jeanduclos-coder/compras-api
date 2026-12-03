@@ -1,0 +1,101 @@
+{
+  "id": "T05",
+  "method": "POST",
+  "swaggerPath": "/auth/login",
+  "operation": "POST /auth/login",
+  "expectedStatus": 200,
+  "scenario": "Login válido da Ana. O `accessToken` recebido é reutilizado nos testes autenticados.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "accessToken",
+      "tokenType",
+      "expiresIn",
+      "user"
+    ],
+    "properties": {
+      "accessToken": {
+        "type": "string"
+      },
+      "tokenType": {
+        "type": "string",
+        "enum": [
+          "Bearer"
+        ]
+      },
+      "expiresIn": {
+        "type": "integer"
+      },
+      "user": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./auth/login.post.responses.200",
+    "what": "#/components/schemas/LoginResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:36-03:00",
+  "elapsedMs": 249,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "email": "ana.souza@example.com",
+      "password": "Senha@123"
+    }
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "cd7675f5-acd7-403d-b569-54e1c875e8d3",
+    "bodyText": "{\"accessToken\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NjI1OTI3NiwiZXhwIjoxNzk2MjYyODc2LCJzdWIiOiIxIn0.<assinatura-omitida>\",\"tokenType\":\"Bearer\",\"expiresIn\":3600,\"user\":{\"id\":1,\"name\":\"Ana Souza\",\"email\":\"ana.souza@example.com\",\"createdAt\":\"2026-12-02T23:16:37.747Z\"}}",
+    "bodyJson": {
+      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFuYS5zb3V6YUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NjI1OTI3NiwiZXhwIjoxNzk2MjYyODc2LCJzdWIiOiIxIn0.<assinatura-omitida>",
+      "tokenType": "Bearer",
+      "expiresIn": 3600,
+      "user": {
+        "id": 1,
+        "name": "Ana Souza",
+        "email": "ana.souza@example.com",
+        "createdAt": "2026-12-02T23:16:37.747Z"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}
