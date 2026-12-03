@@ -1,0 +1,78 @@
+{
+  "id": "T12",
+  "method": "GET",
+  "swaggerPath": "/products/{id}",
+  "operation": "GET /products/{id}",
+  "expectedStatus": 401,
+  "scenario": "Consulta do produto 1 sem token.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "#/components/responses/Unauthorized",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 3,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/products/1",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 401,
+    "statusText": "Unauthorized",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "b5291697-4fc9-40ee-84f9-090bc8353db0",
+    "bodyText": "{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"b5291697-4fc9-40ee-84f9-090bc8353db0\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "TOKEN_MISSING",
+        "message": "Token de autenticação não informado",
+        "requestId": "b5291697-4fc9-40ee-84f9-090bc8353db0"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

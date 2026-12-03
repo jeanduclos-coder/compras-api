@@ -1,0 +1,19 @@
+{
+  "name": "compras-api-testes-json-schema",
+  "version": "1.0.0",
+  "description": "Verificação de conformidade das respostas da API de Compras com o JSON Schema do Swagger (docs/swagger.yaml).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "plano": "node executar.mjs plano",
+    "testar": "node executar.mjs executar"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.9.1"
+  }
+}

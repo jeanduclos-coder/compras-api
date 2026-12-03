@@ -1,0 +1,88 @@
+{
+  "id": "T15",
+  "method": "POST",
+  "swaggerPath": "/purchases",
+  "operation": "POST /purchases",
+  "expectedStatus": 400,
+  "scenario": "Compra com corpo sem o campo obrigatório `items`.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "#/components/responses/ValidationError",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 11,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/purchases",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    },
+    "body": {}
+  },
+  "response": {
+    "status": 400,
+    "statusText": "Bad Request",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "b2cee42d-85bc-40a3-8de4-334d55969879",
+    "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"body\",\"field\":\"items\",\"message\":\"Campo obrigatório\"}],\"requestId\":\"b2cee42d-85bc-40a3-8de4-334d55969879\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Dados da requisição inválidos",
+        "details": [
+          {
+            "location": "body",
+            "field": "items",
+            "message": "Campo obrigatório"
+          }
+        ],
+        "requestId": "b2cee42d-85bc-40a3-8de4-334d55969879"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

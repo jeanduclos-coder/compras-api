@@ -1,0 +1,166 @@
+{
+  "id": "T08",
+  "method": "GET",
+  "swaggerPath": "/products",
+  "operation": "GET /products",
+  "expectedStatus": 200,
+  "scenario": "Lista de produtos do catálogo.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "stock",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "nullable": true
+        },
+        "price": {
+          "type": "number",
+          "format": "double"
+        },
+        "stock": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./products.get.responses.200",
+    "what": "array de #/components/schemas/Product"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 6,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/products",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    }
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "1615cf19-ac71-4903-84f1-0d8686749150",
+    "bodyText": "[{\"id\":1,\"name\":\"Arroz Branco Tipo 1 5kg\",\"description\":\"Pacote de arroz branco tipo 1 com 5kg.\",\"price\":29.9,\"stock\":98,\"createdAt\":\"2026-12-02T23:16:38.166Z\"},{\"id\":2,\"name\":\"Feijão Carioca 1kg\",\"description\":\"Feijão carioca tipo 1, pacote de 1kg.\",\"price\":8.49,\"stock\":147,\"createdAt\":\"2026-12-02T23:16:38.166Z\"},{\"id\":3,\"name\":\"Café Torrado e Moído 500g\",\"description\":\"Café torrado e moído, embalagem a vácuo de 500g.\",\"price\":18.9,\"stock\":79,\"createdAt\":\"2026-12-02T23:16:38.167Z\"},{\"id\":4,\"name\":\"Leite Integral 1L\",\"description\":\"Leite UHT integral, caixa de 1 litro.\",\"price\":5.29,\"stock\":194,\"createdAt\":\"2026-12-02T23:16:38.167Z\"},{\"id\":5,\"name\":\"Açúcar Refinado 1kg\",\"description\":\"Açúcar refinado, pacote de 1kg.\",\"price\":4.99,\"stock\":120,\"createdAt\":\"2026-12-02T23:16:38.168Z\"},{\"id\":6,\"name\":\"Óleo de Soja 900ml\",\"description\":\"Óleo de soja refinado, garrafa de 900ml.\",\"price\":7.79,\"stock\":90,\"createdAt\":\"2026-12-02T23:16:38.168Z\"},{\"id\":7,\"name\":\"Macarrão Espaguete 500g\",\"description\":\"Macarrão espaguete de sêmola, pacote de 500g.\",\"price\":4.59,\"stock\":138,\"createdAt\":\"2026-12-02T23:16:38.168Z\"},{\"id\":8,\"name\":\"Detergente Líquido 500ml\",\"description\":\"Detergente líquido neutro, frasco de 500ml.\",\"price\":2.89,\"stock\":179,\"createdAt\":\"2026-12-02T23:16:38.169Z\"},{\"id\":9,\"name\":\"Papel Higiênico 12 rolos\",\"description\":\"Papel higiênico folha dupla, pacote com 12 rolos.\",\"price\":21.9,\"stock\":58,\"createdAt\":\"2026-12-02T23:16:38.169Z\"},{\"id\":10,\"name\":\"Azeite Extra Virgem 500ml\",\"description\":\"Azeite de oliva extra virgem, garrafa de 500ml.\",\"price\":39.9,\"stock\":5,\"createdAt\":\"2026-12-02T23:16:38.170Z\"},{\"id\":11,\"name\":\"Chocolate Edição Limitada 300g\",\"description\":\"Chocolate ao leite, edição limitada de 300g.\",\"price\":24.9,\"stock\":0,\"createdAt\":\"2026-12-02T23:16:38.170Z\"}]",
+    "bodyJson": [
+      {
+        "id": 1,
+        "name": "Arroz Branco Tipo 1 5kg",
+        "description": "Pacote de arroz branco tipo 1 com 5kg.",
+        "price": 29.9,
+        "stock": 98,
+        "createdAt": "2026-12-02T23:16:38.166Z"
+      },
+      {
+        "id": 2,
+        "name": "Feijão Carioca 1kg",
+        "description": "Feijão carioca tipo 1, pacote de 1kg.",
+        "price": 8.49,
+        "stock": 147,
+        "createdAt": "2026-12-02T23:16:38.166Z"
+      },
+      {
+        "id": 3,
+        "name": "Café Torrado e Moído 500g",
+        "description": "Café torrado e moído, embalagem a vácuo de 500g.",
+        "price": 18.9,
+        "stock": 79,
+        "createdAt": "2026-12-02T23:16:38.167Z"
+      },
+      {
+        "id": 4,
+        "name": "Leite Integral 1L",
+        "description": "Leite UHT integral, caixa de 1 litro.",
+        "price": 5.29,
+        "stock": 194,
+        "createdAt": "2026-12-02T23:16:38.167Z"
+      },
+      {
+        "id": 5,
+        "name": "Açúcar Refinado 1kg",
+        "description": "Açúcar refinado, pacote de 1kg.",
+        "price": 4.99,
+        "stock": 120,
+        "createdAt": "2026-12-02T23:16:38.168Z"
+      },
+      {
+        "id": 6,
+        "name": "Óleo de Soja 900ml",
+        "description": "Óleo de soja refinado, garrafa de 900ml.",
+        "price": 7.79,
+        "stock": 90,
+        "createdAt": "2026-12-02T23:16:38.168Z"
+      },
+      {
+        "id": 7,
+        "name": "Macarrão Espaguete 500g",
+        "description": "Macarrão espaguete de sêmola, pacote de 500g.",
+        "price": 4.59,
+        "stock": 138,
+        "createdAt": "2026-12-02T23:16:38.168Z"
+      },
+      {
+        "id": 8,
+        "name": "Detergente Líquido 500ml",
+        "description": "Detergente líquido neutro, frasco de 500ml.",
+        "price": 2.89,
+        "stock": 179,
+        "createdAt": "2026-12-02T23:16:38.169Z"
+      },
+      {
+        "id": 9,
+        "name": "Papel Higiênico 12 rolos",
+        "description": "Papel higiênico folha dupla, pacote com 12 rolos.",
+        "price": 21.9,
+        "stock": 58,
+        "createdAt": "2026-12-02T23:16:38.169Z"
+      },
+      {
+        "id": 10,
+        "name": "Azeite Extra Virgem 500ml",
+        "description": "Azeite de oliva extra virgem, garrafa de 500ml.",
+        "price": 39.9,
+        "stock": 5,
+        "createdAt": "2026-12-02T23:16:38.170Z"
+      },
+      {
+        "id": 11,
+        "name": "Chocolate Edição Limitada 300g",
+        "description": "Chocolate ao leite, edição limitada de 300g.",
+        "price": 24.9,
+        "stock": 0,
+        "createdAt": "2026-12-02T23:16:38.170Z"
+      }
+    ]
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

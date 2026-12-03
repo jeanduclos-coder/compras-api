@@ -1,0 +1,15 @@
+{
+  "_execucao": "2026-12-02T21:54:36-03:00",
+  "T03": ["O schema declara `details` como lista de objetos livres (`additionalProperties: true`), então só garante que é uma lista de objetos. Os itens recebidos (`location`, `field`, `message`) coincidem com a descrição textual do Swagger."],
+  "T06": ["O schema declara `details` como lista de objetos livres (`additionalProperties: true`), então só garante que é uma lista de objetos. Os itens recebidos (`location`, `field`, `message`) coincidem com a descrição textual do Swagger."],
+  "T11": ["O schema declara `details` como lista de objetos livres (`additionalProperties: true`), então só garante que é uma lista de objetos. O item recebido (`location`, `field`, `message`) coincide com a descrição textual do Swagger."],
+  "T15": ["O schema declara `details` como lista de objetos livres (`additionalProperties: true`), então só garante que é uma lista de objetos. O item recebido (`location`, `field`, `message`) coincide com a descrição textual do Swagger."],
+  "T17": ["O schema declara `details` como lista de objetos livres (`additionalProperties: true`), então só garante que é uma lista de objetos. O item recebido (`productId`, `productName`, `requested`, `available`) coincide com a descrição textual do Swagger."],
+  "T18": ["O schema declara `details` como lista de objetos livres (`additionalProperties: true`), então só garante que é uma lista de objetos. O item recebido (`productId`) coincide com a descrição textual do Swagger."],
+  "T22": ["O schema declara `details` como lista de objetos livres (`additionalProperties: true`), então só garante que é uma lista de objetos. O item recebido (`location`, `field`, `message`) coincide com a descrição textual do Swagger."],
+  "_contrato": [
+    "`error.code` é uma `string` livre (sem `enum`) e `error.details` é uma lista de objetos livres: o JSON Schema não valida o conjunto de códigos nem o formato de cada item de `details`. Conferência manual: os códigos recebidos (`VALIDATION_ERROR`, `TOKEN_MISSING`, `INVALID_CREDENTIALS`, `PRODUCT_NOT_FOUND`, `PURCHASE_NOT_FOUND`, `EMAIL_ALREADY_REGISTERED`, `INSUFFICIENT_STOCK`) correspondem à tabela de códigos do Swagger para cada status.",
+    "Nenhum schema declara `additionalProperties: false`; campos extras passariam na validação do schema. O script os registra à parte como observação, e nenhum foi encontrado.",
+    "`ROUTE_NOT_FOUND` (404) e `PAYLOAD_TOO_LARGE` (413) constam na tabela de códigos de erro da descrição do Swagger, mas não são declarados como resposta de nenhuma operação; por isso não geraram variação a testar."
+  ]
+}

@@ -57,6 +57,7 @@ compras/
 │   ├── config/                # leitura e validação das variáveis de ambiente
 │   ├── errors/                # AppError e derivados
 │   └── utils/                 # logger, contexto da requisição, senha, validação, dinheiro
+├── tests/json-schema/         # conformidade das respostas com o JSON Schema do Swagger
 ├── .env.example
 └── package.json
 ```
@@ -335,7 +336,7 @@ Com a API no ar na porta padrão:
 - **Segurança já incluída:** senhas com scrypt, JWT com algoritmo fixo (HS256) e verificação de expiração, resposta idêntica para e-mail inexistente e senha errada, cabeçalhos de segurança, validação de toda entrada, limite de 100 KB por corpo, escuta apenas em `127.0.0.1` por padrão e logs sem dados sensíveis. **Não incluídos (fora do escopo):** limite de tentativas (rate limit), CORS, HTTPS, refresh token, perfis/permissões e cadastro de produtos pela API (o catálogo é somente leitura).
 - **Dinheiro** trafega em centavos (inteiros) internamente para evitar erros de ponto flutuante, e é exposto em reais.
 - **Concorrência.** A compra roda em uma transação síncrona única: a validação de estoque e a baixa não podem ser intercaladas por outra requisição (nem dois cadastros simultâneos com o mesmo e-mail passam).
-- **Testes automatizados:** não foram incluídos nesta versão. Para escrever os seus, `createApp()` (em `src/server/app.js`) monta o Express sem abrir porta; chame `database.init()` (de `src/repositories/database.js`) antes e, se quiser dados, `seedDatabase()` (de `src/server/seed.js`). Para testes rápidos e silenciosos use `LOG_LEVEL=silent`, `LOG_TO_FILES=false` e `PASSWORD_HASH_COST=10`; `start()` aceita `PORT=0` (porta livre aleatória).
+- **Testes automatizados:** a API não traz testes unitários nem de integração. O que existe é a verificação de conformidade das respostas com o JSON Schema do Swagger, em [`tests/json-schema/`](tests/json-schema/): com a API no ar, rode `npm install` e `node executar.mjs executar` dentro dessa pasta (o relatório sai em `RELATORIO.md`; a execução cadastra um usuário e cria uma compra). Para escrever os seus, `createApp()` (em `src/server/app.js`) monta o Express sem abrir porta; chame `database.init()` (de `src/repositories/database.js`) antes e, se quiser dados, `seedDatabase()` (de `src/server/seed.js`). Para testes rápidos e silenciosos use `LOG_LEVEL=silent`, `LOG_TO_FILES=false` e `PASSWORD_HASH_COST=10`; `start()` aceita `PORT=0` (porta livre aleatória).
 - **Swagger UI via CDN.** A página `/docs` carrega o Swagger UI do jsDelivr (com verificação de integridade SRI), o que evita adicionar mais uma dependência ao projeto. Sem acesso a esse CDN a página mostra um aviso, mas `/docs.json` continua funcionando; use `SWAGGER_UI_ASSETS_URL` para apontar outra origem.
 - **Erro no `docs/swagger.yaml`:** o arquivo é lido ao iniciar. Se tiver um erro de sintaxe, a API não sobe e o motivo (com linha e coluna) aparece no console e em `logs/server.log` e `logs/error.log`.
 

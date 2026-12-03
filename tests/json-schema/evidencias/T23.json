@@ -1,0 +1,78 @@
+{
+  "id": "T23",
+  "method": "GET",
+  "swaggerPath": "/purchases/{id}",
+  "operation": "GET /purchases/{id}",
+  "expectedStatus": 401,
+  "scenario": "Consulta da compra 1 sem token.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "#/components/responses/Unauthorized",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 4,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/purchases/1",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 401,
+    "statusText": "Unauthorized",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "a9997e8f-35fa-4184-be12-c9054389b28b",
+    "bodyText": "{\"error\":{\"code\":\"TOKEN_MISSING\",\"message\":\"Token de autenticação não informado\",\"requestId\":\"a9997e8f-35fa-4184-be12-c9054389b28b\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "TOKEN_MISSING",
+        "message": "Token de autenticação não informado",
+        "requestId": "a9997e8f-35fa-4184-be12-c9054389b28b"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

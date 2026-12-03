@@ -1,0 +1,106 @@
+{
+  "id": "T03",
+  "method": "POST",
+  "swaggerPath": "/auth/register",
+  "operation": "POST /auth/register",
+  "expectedStatus": 400,
+  "scenario": "Cadastro com campos inválidos (nome curto, e-mail malformado, senha curta).",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "#/components/responses/ValidationError",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:36-03:00",
+  "elapsedMs": 12,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/auth/register",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "A",
+      "email": "email-invalido",
+      "password": "123"
+    }
+  },
+  "response": {
+    "status": 400,
+    "statusText": "Bad Request",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "1a1490f7-7e83-447e-be98-0e186a602497",
+    "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"body\",\"field\":\"name\",\"message\":\"Deve ter pelo menos 2 caracteres\"},{\"location\":\"body\",\"field\":\"email\",\"message\":\"E-mail inválido\"},{\"location\":\"body\",\"field\":\"password\",\"message\":\"Deve ter pelo menos 8 caracteres\"},{\"location\":\"body\",\"field\":\"password\",\"message\":\"Deve conter pelo menos uma letra\"}],\"requestId\":\"1a1490f7-7e83-447e-be98-0e186a602497\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Dados da requisição inválidos",
+        "details": [
+          {
+            "location": "body",
+            "field": "name",
+            "message": "Deve ter pelo menos 2 caracteres"
+          },
+          {
+            "location": "body",
+            "field": "email",
+            "message": "E-mail inválido"
+          },
+          {
+            "location": "body",
+            "field": "password",
+            "message": "Deve ter pelo menos 8 caracteres"
+          },
+          {
+            "location": "body",
+            "field": "password",
+            "message": "Deve conter pelo menos uma letra"
+          }
+        ],
+        "requestId": "1a1490f7-7e83-447e-be98-0e186a602497"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

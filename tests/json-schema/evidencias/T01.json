@@ -1,0 +1,109 @@
+{
+  "id": "T01",
+  "method": "GET",
+  "swaggerPath": "/health",
+  "operation": "GET /health",
+  "expectedStatus": 200,
+  "scenario": "API saudável (todas as verificações passam).",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "status",
+      "timestamp",
+      "uptimeSeconds",
+      "version",
+      "environment",
+      "checks"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error"
+        ]
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "uptimeSeconds": {
+        "type": "integer"
+      },
+      "version": {
+        "type": "string"
+      },
+      "environment": {
+        "type": "string"
+      },
+      "checks": {
+        "type": "object",
+        "required": [
+          "database"
+        ],
+        "properties": {
+          "database": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "up",
+                  "down"
+                ]
+              },
+              "responseTimeMs": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./health.get.responses.200",
+    "what": "#/components/schemas/HealthResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:36-03:00",
+  "elapsedMs": 85,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/health",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "0442d34e-4ea2-470f-a050-decaee5a23b4",
+    "bodyText": "{\"status\":\"ok\",\"timestamp\":\"2026-12-03T00:54:36.369Z\",\"uptimeSeconds\":5891,\"version\":\"1.0.0\",\"environment\":\"development\",\"checks\":{\"database\":{\"status\":\"up\",\"responseTimeMs\":0.53}}}",
+    "bodyJson": {
+      "status": "ok",
+      "timestamp": "2026-12-03T00:54:36.369Z",
+      "uptimeSeconds": 5891,
+      "version": "1.0.0",
+      "environment": "development",
+      "checks": {
+        "database": {
+          "status": "up",
+          "responseTimeMs": 0.53
+        }
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

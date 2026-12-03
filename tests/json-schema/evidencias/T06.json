@@ -1,0 +1,94 @@
+{
+  "id": "T06",
+  "method": "POST",
+  "swaggerPath": "/auth/login",
+  "operation": "POST /auth/login",
+  "expectedStatus": 400,
+  "scenario": "Login com e-mail malformado e sem senha.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "#/components/responses/ValidationError",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:36-03:00",
+  "elapsedMs": 7,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/auth/login",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "email": "email-invalido"
+    }
+  },
+  "response": {
+    "status": 400,
+    "statusText": "Bad Request",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "c90a1e4c-6d8d-4268-9ad5-af01994d78c5",
+    "bodyText": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dados da requisição inválidos\",\"details\":[{\"location\":\"body\",\"field\":\"email\",\"message\":\"E-mail inválido\"},{\"location\":\"body\",\"field\":\"password\",\"message\":\"Campo obrigatório\"}],\"requestId\":\"c90a1e4c-6d8d-4268-9ad5-af01994d78c5\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Dados da requisição inválidos",
+        "details": [
+          {
+            "location": "body",
+            "field": "email",
+            "message": "E-mail inválido"
+          },
+          {
+            "location": "body",
+            "field": "password",
+            "message": "Campo obrigatório"
+          }
+        ],
+        "requestId": "c90a1e4c-6d8d-4268-9ad5-af01994d78c5"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

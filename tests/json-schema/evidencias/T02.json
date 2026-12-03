@@ -1,0 +1,74 @@
+{
+  "id": "T02",
+  "method": "POST",
+  "swaggerPath": "/auth/register",
+  "operation": "POST /auth/register",
+  "expectedStatus": 201,
+  "scenario": "Cadastro de usuário novo, com e-mail único gerado na execução.",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "email",
+      "createdAt"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./auth/register.post.responses.201",
+    "what": "#/components/schemas/User"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:36-03:00",
+  "elapsedMs": 280,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/auth/register",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "Teste Schema",
+      "email": "teste.schema.20261202215436@example.com",
+      "password": "Senha@123"
+    }
+  },
+  "response": {
+    "status": 201,
+    "statusText": "Created",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "bb657fa1-dbb1-40df-89e9-6773da906d3b",
+    "bodyText": "{\"id\":4,\"name\":\"Teste Schema\",\"email\":\"teste.schema.20261202215436@example.com\",\"createdAt\":\"2026-12-03T00:54:36.702Z\"}",
+    "bodyJson": {
+      "id": 4,
+      "name": "Teste Schema",
+      "email": "teste.schema.20261202215436@example.com",
+      "createdAt": "2026-12-03T00:54:36.702Z"
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

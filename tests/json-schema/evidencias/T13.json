@@ -1,0 +1,79 @@
+{
+  "id": "T13",
+  "method": "GET",
+  "swaggerPath": "/products/{id}",
+  "operation": "GET /products/{id}",
+  "expectedStatus": 404,
+  "scenario": "Consulta de produto inexistente (id 999).",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./products/{id}.get.responses.404",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 17,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/products/999",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    }
+  },
+  "response": {
+    "status": 404,
+    "statusText": "Not Found",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "1bfc17de-87ed-4203-a561-19536a6b62ea",
+    "bodyText": "{\"error\":{\"code\":\"PRODUCT_NOT_FOUND\",\"message\":\"Produto não encontrado\",\"requestId\":\"1bfc17de-87ed-4203-a561-19536a6b62ea\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "PRODUCT_NOT_FOUND",
+        "message": "Produto não encontrado",
+        "requestId": "1bfc17de-87ed-4203-a561-19536a6b62ea"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

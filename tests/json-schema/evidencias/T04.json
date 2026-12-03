@@ -1,0 +1,84 @@
+{
+  "id": "T04",
+  "method": "POST",
+  "swaggerPath": "/auth/register",
+  "operation": "POST /auth/register",
+  "expectedStatus": 409,
+  "scenario": "Cadastro com e-mail já existente (usuário Ana, da base).",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "error"
+    ],
+    "properties": {
+      "error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "requestId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./auth/register.post.responses.409",
+    "what": "#/components/schemas/ErrorResponse"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:36-03:00",
+  "elapsedMs": 11,
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/auth/register",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "Ana Souza",
+      "email": "ana.souza@example.com",
+      "password": "Senha@123"
+    }
+  },
+  "response": {
+    "status": 409,
+    "statusText": "Conflict",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "d707802d-5815-492b-8072-edb120e4159b",
+    "bodyText": "{\"error\":{\"code\":\"EMAIL_ALREADY_REGISTERED\",\"message\":\"E-mail já cadastrado\",\"requestId\":\"d707802d-5815-492b-8072-edb120e4159b\"}}",
+    "bodyJson": {
+      "error": {
+        "code": "EMAIL_ALREADY_REGISTERED",
+        "message": "E-mail já cadastrado",
+        "requestId": "d707802d-5815-492b-8072-edb120e4159b"
+      }
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}

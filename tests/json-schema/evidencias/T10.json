@@ -1,0 +1,81 @@
+{
+  "id": "T10",
+  "method": "GET",
+  "swaggerPath": "/products/{id}",
+  "operation": "GET /products/{id}",
+  "expectedStatus": 200,
+  "scenario": "Consulta do produto 1 (Arroz Branco Tipo 1 5kg).",
+  "maxBodyLines": null,
+  "schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "description",
+      "price",
+      "stock",
+      "createdAt"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string",
+        "nullable": true
+      },
+      "price": {
+        "type": "number",
+        "format": "double"
+      },
+      "stock": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  },
+  "schemaOrigin": {
+    "where": "paths./products/{id}.get.responses.200",
+    "what": "#/components/schemas/Product"
+  },
+  "findings": [],
+  "notes": [],
+  "startedAt": "2026-12-02T21:54:37-03:00",
+  "elapsedMs": 7,
+  "request": {
+    "method": "GET",
+    "url": "http://localhost:3000/products/1",
+    "headers": {
+      "Accept": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5… [token da Ana, obtido no T05]"
+    }
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "requestId": "54837aca-49d1-4cd8-bfff-d8dc25698848",
+    "bodyText": "{\"id\":1,\"name\":\"Arroz Branco Tipo 1 5kg\",\"description\":\"Pacote de arroz branco tipo 1 com 5kg.\",\"price\":29.9,\"stock\":98,\"createdAt\":\"2026-12-02T23:16:38.166Z\"}",
+    "bodyJson": {
+      "id": 1,
+      "name": "Arroz Branco Tipo 1 5kg",
+      "description": "Pacote de arroz branco tipo 1 com 5kg.",
+      "price": 29.9,
+      "stock": 98,
+      "createdAt": "2026-12-02T23:16:38.166Z"
+    }
+  },
+  "validation": {
+    "schemaValid": true,
+    "errors": [],
+    "undeclared": []
+  },
+  "verdict": "APROVADO"
+}
